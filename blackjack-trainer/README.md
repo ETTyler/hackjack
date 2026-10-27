@@ -7,7 +7,7 @@ A practice tool that reads real cards through a camera, tracks the Hi-Lo count, 
 ```
 packages/engine    TypeScript engine: shoe, rules, counting, basic strategy, deviations, bet ramp
 packages/sim       Monte Carlo simulator on worker threads: edge, EV, SD, N0, risk of ruin, drawdown
-apps/web           Next.js practice table + trainer overlay (phase 3)
+apps/web           Next.js practice table, trainer overlay and drills
 services/vision    Python FastAPI + YOLOv8 card recognition (phase 4)
 ```
 
@@ -18,7 +18,16 @@ npm install
 npm test         # vitest
 npm run typecheck
 npm run play     # play rounds in the terminal
+npm run web      # practice table and drills at http://localhost:3000
 ```
+
+## Practice table (web)
+
+`npm run web` starts the Next.js app at http://localhost:3000, built on the same engine.
+
+- **Table:** a play-chips table that deals one card at a time (fast, normal or live-dealer pacing). Bet with chips, then hit, stand, double, split or surrender with buttons or the keys H, S, D, P, R (Y / N for insurance, Enter to deal). Table settings change decks, the soft-17 rule, payout, penetration, double after split, surrender and resplitting aces on a new shoe.
+- **Trainer:** *Coach* mode shows the suggested move and bet before you act; *Test* mode hides them and grades each bet and move after you commit. The count panel shows the running count, true count and decks left, or hides them so you can check your own count between rounds. A session panel tracks bankroll, net and how many decisions were right.
+- **Drills:** count down a deck at up to 4 cards a second, convert running counts to true counts, and deviation flashcards for the Illustrious 18, Fab 4 and insurance at counts on both sides of each index (S17 or H17).
 
 ## Terminal practice table
 

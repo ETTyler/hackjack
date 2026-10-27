@@ -2,7 +2,8 @@
   "name": "blackjack-trainer",
   "private": true,
   "workspaces": [
-    "packages/*"
+    "packages/*",
+    "apps/*"
   ],
   "scripts": {
     "play": "npm run play -w @bj/engine --",
@@ -10,7 +11,8 @@
     "typecheck": "npm run typecheck --workspaces",
     "sim": "npm run sim -w @bj/sim --",
     "compare": "npm run compare -w @bj/sim --",
-    "validate": "npm run validate -w @bj/sim --"
+    "validate": "npm run validate -w @bj/sim --",
+    "web": "npm run dev -w @bj/web"
   },
   "devDependencies": {
     "@types/node": "^20.19.43",

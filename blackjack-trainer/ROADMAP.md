@@ -22,10 +22,10 @@ Gate: the engine must pass simulation (phase 2) before any vision work starts.
 - [x] Rule-toggle comparison report (`packages/sim/reports/counter-rules.md`)
 
 ## Phase 3 — Practice table + trainer UI (weeks 3–5)
-- [ ] Next.js app consuming @bj/engine
-- [ ] Play-chips table, live-dealer-style pacing, rule settings panel
-- [ ] Trainer overlay: commit-then-reveal, counts toggle, bet suggestion
-- [ ] Drills: count down a deck, true-count conversion, deviation flashcards
+- [x] Next.js app consuming @bj/engine (`apps/web`, Next 16, React 19)
+- [x] Play-chips table, live-dealer-style pacing, rule settings panel
+- [x] Trainer overlay: commit-then-reveal (Test mode), counts toggle with count check, bet suggestion
+- [x] Drills: count down a deck, true-count conversion, deviation flashcards
 
 ## Phase 4 — Vision on synthetic frames (weeks 5–6)
 - [ ] FastAPI + YOLOv8 service, WebSocket stream
