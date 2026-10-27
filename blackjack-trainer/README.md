@@ -21,13 +21,13 @@ npm run play     # play rounds in the terminal
 
 ## Terminal practice table
 
-`npm run play` deals from an 8-deck shoe with play chips. It shows the Hi-Lo running count, decks left and true count, suggests a bet from the ramp, and grades every decision (including insurance) against basic strategy plus count deviations. Type `?` at a decision for a hint. At the end it prints the seed so you can replay the same shoe.
+`npm run play` deals from an 8-deck shoe with play chips. Before every round it shows the Hi-Lo running count, true count and decks left, and suggests a bet from the ramp. Before every decision (including insurance) it shows the suggested move and why: basic strategy or a count deviation. Press Enter to take the suggestion, or type a key to choose something else; a different choice is flagged. At the end it prints a session summary and the seed so you can replay the same shoe.
 
 ```bash
 npm run play -- --seed 42 --h17 --6to5 --surrender
 ```
 
-Flags: `--seed N` replays a shoe, `--h17` dealer hits soft 17, `--6to5` blackjack pays 6:5, `--surrender` enables late surrender.
+Flags: `--seed N` replays a shoe, `--h17` dealer hits soft 17, `--6to5` blackjack pays 6:5, `--surrender` enables late surrender, `--quiz` hides the suggested move until after you choose and then grades it. Set `NO_COLOR=1` to turn off colour.
 
 ## Engine quick look
 
