@@ -16,7 +16,18 @@ services/vision    Python FastAPI + YOLOv8 card recognition (phase 4)
 npm install
 npm test         # vitest
 npm run typecheck
+npm run play     # play rounds in the terminal
 ```
+
+## Terminal practice table
+
+`npm run play` deals from an 8-deck shoe with play chips. It shows the Hi-Lo running count, decks left and true count, suggests a bet from the ramp, and grades every decision (including insurance) against basic strategy plus count deviations. Type `?` at a decision for a hint. At the end it prints the seed so you can replay the same shoe.
+
+```bash
+npm run play -- --seed 42 --h17 --6to5 --surrender
+```
+
+Flags: `--seed N` replays a shoe, `--h17` dealer hits soft 17, `--6to5` blackjack pays 6:5, `--surrender` enables late surrender.
 
 ## Engine quick look
 

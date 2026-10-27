@@ -1,12 +1,17 @@
 {
   "name": "blackjack-trainer",
   "private": true,
-  "workspaces": ["packages/*"],
+  "workspaces": [
+    "packages/*"
+  ],
   "scripts": {
+    "play": "npm run play -w @bj/engine --",
     "test": "npm run test --workspaces",
     "typecheck": "npm run typecheck --workspaces"
   },
   "devDependencies": {
+    "@types/node": "^20.19.43",
+    "tsx": "^4.23.15",
     "typescript": "^5.6.3",
     "vitest": "^2.1.4"
   }
