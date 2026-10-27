@@ -253,6 +253,7 @@ async function playRound(): Promise<void> {
     }
   }
 
+  const reshuffles = shoe.midRoundReshuffles;
   const round = new Round(shoe, rules, bet);
   counted = 0;
   sync(round);
@@ -270,6 +271,12 @@ async function playRound(): Promise<void> {
     }
     first = false;
     await decide(round);
+  }
+
+  if (shoe.midRoundReshuffles !== reshuffles) {
+    count.reset();
+    console.log(`
+   ${yellow('Shoe ran out mid-round: discards reshuffled, count resets to 0.')}`);
   }
 
   const { result } = round;

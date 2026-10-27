@@ -5,6 +5,8 @@ export class Shoe {
   private cards: Card[] = [];
   private position = 0;
   private cutIndex = 0;
+  private roundStart = 0;
+  private reshuffles = 0;
 
   constructor(
     readonly decks: number,
@@ -23,14 +25,41 @@ export class Shoe {
     }
     this.cards = shuffle(cards, this.rng);
     this.position = 0;
+    this.roundStart = 0;
     this.cutIndex = Math.floor(this.cards.length * this.penetration);
   }
 
+  /** Marks the start of a round: cards dealt before it are discards, reshuffled if the shoe runs out mid-round. */
+  beginRound(): void {
+    this.roundStart = this.position;
+  }
+
   draw(): Card {
+    if (this.position >= this.cards.length) this.reshuffleDiscards();
     const card = this.cards[this.position];
     if (!card) throw new Error('Shoe is empty');
     this.position++;
     return card;
+  }
+
+  /**
+   * Out of cards mid-round (possible with few decks and deep penetration): shuffle the discards and keep
+   * dealing, as a dealer would. The cards on the table stay out, and the shoe is fully shuffled after the round.
+   */
+  private reshuffleDiscards(): void {
+    const discards = this.cards.slice(0, this.roundStart);
+    if (discards.length === 0) return;
+    const onTable = this.cards.slice(this.roundStart, this.position);
+    this.cards = [...onTable, ...shuffle(discards, this.rng)];
+    this.position = onTable.length;
+    this.roundStart = 0;
+    this.cutIndex = this.position;
+    this.reshuffles++;
+  }
+
+  /** How many times the discards were reshuffled mid-round. A counter must reset the count when this changes. */
+  get midRoundReshuffles(): number {
+    return this.reshuffles;
   }
 
   get size(): number {

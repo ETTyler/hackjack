@@ -358,6 +358,20 @@ describe('round: driven by strategy over a real shoe', () => {
   });
 });
 
+describe('round: shoe running out', () => {
+  it('finishes rounds in a single deck dealt to the last card by reshuffling the discards', () => {
+    const shoe = new Shoe(1, 1, createRng(5));
+    for (let i = 0; i < 3000; i++) {
+      if (shoe.cardsRemaining === 0) shoe.shuffle();
+      const round = new Round(shoe, rules(), 1);
+      if (round.phase === 'insurance') round.insure(false);
+      while (round.phase === 'player') round.act(recommend(round.decisionContext()).action);
+      expect(round.phase).toBe('settled');
+    }
+    expect(shoe.midRoundReshuffles).toBeGreaterThan(0);
+  });
+});
+
 function settle(deck: Parameters<typeof stacked>): number {
   const round = new Round(stacked(...deck), rules(), 10);
   round.act('stand');

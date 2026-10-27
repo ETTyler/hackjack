@@ -6,6 +6,8 @@ import type { Action, DecisionContext } from './strategy/types';
 /** Anything cards can be drawn from: a Shoe, or a stacked deck in tests. */
 export interface CardSource {
   draw(): Card;
+  /** Called as each round starts, so the source can tell discards from cards on the table. */
+  beginRound?(): void;
 }
 
 /**
@@ -80,6 +82,7 @@ export class Round {
     if (!Number.isFinite(bet) || bet <= 0) throw new Error('bet must be a positive number');
     const hand: PlayerHand = { cards: [], bet, doubled: false, fromSplit: false, splitAces: false, status: 'playing' };
     this.playerHands = [hand];
+    this.source.beginRound?.();
 
     this.dealTo(hand);
     this.dealDealer(true);
