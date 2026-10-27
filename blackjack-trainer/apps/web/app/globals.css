@@ -180,6 +180,16 @@ h2 {
   min-height: 120px;
 }
 
+.felt-row-dealer {
+  flex-direction: column;
+  justify-content: center;
+  gap: 0;
+}
+
+.felt-row-dealer .hand-meta {
+  min-height: 26px;
+}
+
 .felt-row-player {
   justify-content: center;
   flex-direction: column-reverse;
@@ -262,20 +272,6 @@ h2 {
   font-weight: 600;
   font-size: 0.9rem;
   white-space: nowrap;
-}
-
-.bet-chip {
-  display: inline-grid;
-  place-items: center;
-  min-width: 34px;
-  height: 34px;
-  padding: 0 4px;
-  border-radius: 50%;
-  background: var(--gold);
-  color: #2a1e05;
-  font-weight: 700;
-  font-size: 0.78rem;
-  border: 3px dashed rgba(255, 255, 255, 0.7);
 }
 
 .outcome {
@@ -415,59 +411,6 @@ h2 {
   flex-wrap: wrap;
   align-items: center;
   gap: 10px;
-}
-
-.chip-rack {
-  display: flex;
-  gap: 8px;
-}
-
-.chip {
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  font-weight: 700;
-  font-size: 0.85rem;
-  cursor: pointer;
-  border: 4px dashed rgba(255, 255, 255, 0.75);
-  color: #fff;
-  transition: transform 80ms;
-}
-
-.chip:hover {
-  transform: translateY(-2px);
-}
-
-.chip-10 {
-  background: #2f6fd1;
-}
-.chip-25 {
-  background: #2c9a57;
-}
-.chip-50 {
-  background: #c0392b;
-}
-.chip-100 {
-  background: #1d1d1d;
-}
-
-.bet-amount {
-  display: flex;
-  flex-direction: column;
-  min-width: 72px;
-  padding: 0 6px;
-}
-
-.bet-label {
-  font-size: 0.72rem;
-  color: var(--muted);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-}
-
-.bet-value {
-  font-size: 1.35rem;
-  font-weight: 700;
 }
 
 .btn {
@@ -1008,4 +951,258 @@ input[inputmode] {
 
 .flashcard-answer p {
   margin: 0;
+}
+
+/* ── Chips ──────────────────────────────────────────────── */
+
+.chip-10 {
+  --chip: #2f6fd1;
+}
+.chip-25 {
+  --chip: #2c9a57;
+}
+.chip-50 {
+  --chip: #c0392b;
+}
+.chip-100 {
+  --chip: #1d1d1d;
+}
+.chip-5 {
+  --chip: #d9822b;
+}
+.chip-1 {
+  --chip: #e9e5da;
+  --chip-ink: #2b2a26;
+}
+
+.stack-chip,
+.tray-chip {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--chip);
+  color: var(--chip-ink, #fff);
+  border: 3px dashed rgba(255, 255, 255, 0.78);
+  box-shadow:
+    0 0 0 2px var(--chip),
+    0 2px 0 2px rgba(0, 0, 0, 0.35);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.chip-stack {
+  position: relative;
+  display: inline-block;
+  vertical-align: bottom;
+}
+
+.chip-stack-md {
+  width: 40px;
+}
+
+.chip-stack-sm {
+  width: 26px;
+}
+
+.chip-stack .stack-chip {
+  position: absolute;
+  left: 0;
+}
+
+.chip-stack-md .stack-chip {
+  width: 40px;
+  height: 40px;
+  font-size: 0.78rem;
+}
+
+.chip-stack-sm .stack-chip {
+  width: 26px;
+  height: 26px;
+  font-size: 0.6rem;
+  border-width: 2px;
+}
+
+.chip-stack-captioned {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.stack-caption {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.9);
+  font-variant-numeric: tabular-nums;
+}
+
+.hand-chips {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.chip-drop {
+  animation: chip-drop 260ms cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+
+.chip-stack-pay {
+  animation: chip-pay 520ms ease-out both;
+}
+
+.chip-stack-sweep {
+  animation: chip-sweep 600ms ease-in 250ms both;
+}
+
+@keyframes chip-drop {
+  from {
+    transform: translateY(70px) scale(0.85);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@keyframes chip-pay {
+  from {
+    transform: translateY(-160px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@keyframes chip-sweep {
+  to {
+    transform: translateY(-160px);
+    opacity: 0;
+  }
+}
+
+.bet-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.bet-spot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.bet-circle {
+  display: grid;
+  place-items: center;
+  width: 92px;
+  height: 92px;
+  padding: 0 0 6px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.55);
+  background: rgba(0, 0, 0, 0.12);
+  cursor: pointer;
+}
+
+.bet-circle:disabled {
+  cursor: default;
+}
+
+.bet-circle:hover:not(:disabled) {
+  border-color: var(--gold);
+}
+
+.bet-caption {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.chip-tray {
+  display: flex;
+  gap: 14px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.3);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+.tray-chip {
+  width: 46px;
+  height: 46px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: transform 90ms;
+}
+
+.tray-chip:hover:not(:disabled) {
+  transform: translateY(-3px);
+}
+
+.tray-chip:disabled {
+  cursor: default;
+  filter: saturate(0.4) brightness(0.7);
+}
+
+.ramp-shortcuts {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+
+.ramp-label {
+  padding: 0 8px;
+  font-size: 0.75rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.ramp-btn {
+  min-width: 42px;
+  padding: 6px 8px;
+  border: none;
+  border-radius: 8px;
+  background: none;
+  color: var(--muted);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ramp-btn:hover {
+  color: var(--text);
+}
+
+.ramp-btn.is-on {
+  background: var(--panel-2);
+  color: var(--text);
+}
+
+.ramp-btn.is-suggested {
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+.deal-btn {
+  margin-left: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chip-drop,
+  .chip-stack-pay {
+    animation: none;
+  }
+  .chip-stack-sweep {
+    animation-duration: 1ms;
+    animation-delay: 0ms;
+  }
 }

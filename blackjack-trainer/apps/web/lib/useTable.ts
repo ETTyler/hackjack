@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import { DEFAULT_RULES, type Action, type Rules } from '@bj/engine';
+import { sumChips, toChips, type Denomination } from './chips';
 import { Table, type Grade } from './table';
 
 /** Coach shows the suggested move before you act; test hides it and grades your choice afterwards. */
@@ -21,7 +22,13 @@ export function useTable() {
   const [speed, setSpeed] = useState<Speed>('normal');
   const [mode, setMode] = useState<Mode>('coach');
   const [showCount, setShowCount] = useState(true);
-  const [bet, setBet] = useState(10);
+  // The bet as the chips placed in the circle, so tapping the stack takes back the last one.
+  const [betChips, setBetChips] = useState<Denomination[]>([10]);
+  const [lastBet, setLastBet] = useState(0);
+  const bet = sumChips(betChips);
+  const setBet = useCallback((amount: number) => setBetChips(toChips(amount)), []);
+  const addChip = (chip: Denomination) => setBetChips((c) => [...c, chip]);
+  const removeChip = () => setBetChips((c) => c.slice(0, -1));
   const [grades, setGrades] = useState<Grade[]>([]);
 
   // Seeded on the client only, so the server render and the first client render agree.
@@ -42,13 +49,14 @@ export function useTable() {
       if (mode === 'coach') setBet(table.betSuggestion().amount);
       refresh();
     }
-  }, [table, revealed, total, speed, mode, refresh, version]);
+  }, [table, revealed, total, speed, mode, refresh, version, setBet]);
 
   const addGrade = (grade: Grade) => setGrades((g) => [grade, ...g].slice(0, 12));
 
   const deal = () => {
     if (!table || table.inRound || bet <= 0) return;
     if (mode === 'test') addGrade(table.gradeBet(bet));
+    setLastBet(bet);
     table.deal(bet);
     setRevealed(0);
     refresh();
@@ -101,7 +109,11 @@ export function useTable() {
     showCount,
     setShowCount,
     bet,
+    betChips,
     setBet,
+    addChip,
+    removeChip,
+    lastBet,
     grades,
     deal,
     act,

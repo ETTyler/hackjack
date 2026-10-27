@@ -39,7 +39,12 @@ export function PracticeTable() {
   return (
     <div className="table-layout">
       <div className="table-main">
-        <Felt table={table} revealed={state.revealed} dealing={state.dealing} />
+        <Felt
+          table={table}
+          revealed={state.revealed}
+          dealing={state.dealing}
+          betting={{ chips: state.betChips, onAdd: state.addChip, onRemove: state.removeChip }}
+        />
         {state.mode === 'test' && latest && !latest.correct && (
           <p className="miss-banner" role="status">
             ✗ {gradeLabel(latest, latest.best)} was right: {explain(latest.reason)}

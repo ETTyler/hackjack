@@ -1,19 +1,34 @@
 import { isNatural, type Card } from '@bj/engine';
-import type { Table } from '../lib/table';
-import { OUTCOME_LABEL, money, tableLine, totalLabel } from '../lib/format';
+import { TRAY, type Denomination } from '../lib/chips';
+import { UNIT, type Table } from '../lib/table';
+import { OUTCOME_LABEL, chips as formatChips, money, tableLine, totalLabel } from '../lib/format';
+import { ChipStack } from './ChipStack';
 import { PlayingCard } from './PlayingCard';
+
+export interface Betting {
+  chips: readonly Denomination[];
+  onAdd: (chip: Denomination) => void;
+  onRemove: () => void;
+}
 
 interface Props {
   table: Table;
   revealed: number;
   dealing: boolean;
+  betting: Betting;
 }
 
-/** The felt: dealer on top, the player's hands below, cards appearing as the dealer turns them. */
-export function Felt({ table, revealed, dealing }: Props) {
+const units = (amount: number) => {
+  const u = amount / UNIT;
+  return `${Number.isInteger(u) ? u : u.toFixed(1)} unit${u === 1 ? '' : 's'}`;
+};
+
+/** The felt: dealer on top, the player's hands below, then the betting circle and the chip tray. */
+export function Felt({ table, revealed, dealing, betting }: Props) {
   const round = table.round;
   const shown = new Set<Card>(round ? (table.finished ? round.visibleCards : round.visibleCards.slice(0, revealed)) : []);
   const settled = round?.phase === 'settled';
+  const pending = betting.chips.reduce((sum, c) => sum + c, 0);
 
   // Dealer: face-up cards as they are revealed; the hole card face down until it is turned.
   const dealer: { card?: Card; faceDown: boolean; key: string }[] = [];
@@ -29,15 +44,19 @@ export function Felt({ table, revealed, dealing }: Props) {
 
   return (
     <section className="felt" aria-label="Blackjack table">
-      <div className="felt-row">
+      <div className="felt-row felt-row-dealer">
         <div className="seat-label">Dealer</div>
-        <div className="hand-cards">
-          {dealer.map((d) => (
-            <PlayingCard key={d.key} faceDown={d.faceDown} {...(d.card ? { card: d.card } : {})} />
-          ))}
-          {!round && <div className="card-slot" aria-hidden="true" />}
+        <div className="hand">
+          <div className="hand-cards">
+            {dealer.map((d) => (
+              <PlayingCard key={d.key} faceDown={d.faceDown} {...(d.card ? { card: d.card } : {})} />
+            ))}
+            {!round && <div className="card-slot" aria-hidden="true" />}
+          </div>
+          <div className="hand-meta">
+            {dealerUp.length > 0 && <span className="total-badge">{totalLabel(dealerUp, dealerNatural)}</span>}
+          </div>
         </div>
-        {dealerUp.length > 0 && <div className="total-badge">{totalLabel(dealerUp, dealerNatural)}</div>}
       </div>
 
       <div className="felt-center">
@@ -72,8 +91,14 @@ export function Felt({ table, revealed, dealing }: Props) {
                 </div>
                 <div className="hand-meta">
                   {cards.length > 0 && <span className="total-badge">{totalLabel(cards, natural)}</span>}
-                  <span className="bet-chip" title="Bet on this hand">
-                    {hand.bet}
+                  <span className="hand-chips" title={`Bet ${formatChips(hand.bet)}`}>
+                    <ChipStack
+                      amount={hand.bet}
+                      size="sm"
+                      caption={formatChips(hand.bet)}
+                      motion={result && result.net < 0 ? 'sweep' : 'none'}
+                    />
+                    {result && result.net > 0 && <ChipStack amount={result.net} size="sm" caption={`+${formatChips(result.net)}`} motion="pay" />}
                   </span>
                   {result && (
                     <span className={`outcome outcome-${result.net > 0 ? 'win' : result.net < 0 ? 'lose' : 'push'}`}>
@@ -86,6 +111,32 @@ export function Felt({ table, revealed, dealing }: Props) {
           })}
         </div>
         <div className="seat-label">You</div>
+      </div>
+
+      <div className={`bet-area${table.inRound ? ' bet-area-locked' : ''}`}>
+        {!table.inRound && (
+          <div className="bet-spot">
+            <button
+              type="button"
+              className="bet-circle"
+              onClick={betting.onRemove}
+              disabled={betting.chips.length === 0}
+              aria-label={betting.chips.length ? 'Take back the last chip' : 'Betting circle, empty'}
+            >
+              {betting.chips.length > 0 && <ChipStack chips={betting.chips} motion="live" />}
+            </button>
+            <p className="bet-caption">
+              {pending > 0 ? `${units(pending)} · ${formatChips(pending)}` : 'Place a bet'}
+            </p>
+          </div>
+        )}
+        <div className="chip-tray" role="group" aria-label="Chip tray: add a chip to your bet">
+          {TRAY.map((d) => (
+            <button key={d} type="button" className={`tray-chip chip-${d}`} disabled={table.inRound} onClick={() => betting.onAdd(d)}>
+              {d}
+            </button>
+          ))}
+        </div>
       </div>
     </section>
   );

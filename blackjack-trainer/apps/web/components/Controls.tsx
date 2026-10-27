@@ -1,9 +1,10 @@
-import type { Recommendation } from '@bj/engine';
+import { DEFAULT_RAMP, type Recommendation } from '@bj/engine';
 import { UNIT } from '../lib/table';
 import type { TableState } from '../lib/useTable';
 import { ACTIONS, ACTION_KEY, ACTION_LABEL, chips, explain } from '../lib/format';
 
-const CHIP_VALUES = [10, 25, 50, 100] as const;
+/** The bet ramp's steps, in units (see @bj/engine DEFAULT_RAMP). */
+const RAMP_UNITS = DEFAULT_RAMP.map((step) => step.units);
 
 /** Betting between rounds, insurance, and the move buttons during a round. */
 export function Controls({ state }: { state: TableState }) {
@@ -17,27 +18,34 @@ export function Controls({ state }: { state: TableState }) {
     return (
       <div className="controls">
         <div className="bet-row">
-          <div className="chip-rack" role="group" aria-label="Add chips to your bet">
-            {CHIP_VALUES.map((v) => (
-              <button key={v} type="button" className={`chip chip-${v}`} onClick={() => state.setBet(state.bet + v)}>
-                {v}
-              </button>
-            ))}
-          </div>
-          <div className="bet-amount" aria-live="polite">
-            <span className="bet-label">Bet</span>
-            <span className="bet-value">{chips(state.bet)}</span>
-          </div>
-          <button type="button" className="btn btn-quiet" onClick={() => state.setBet(0)}>
+          <button type="button" className="btn btn-quiet" disabled={state.lastBet <= 0} onClick={() => state.setBet(state.lastBet)}>
+            Rebet{state.lastBet > 0 ? ` ${chips(state.lastBet)}` : ''}
+          </button>
+          <button type="button" className="btn btn-quiet" disabled={state.bet <= 0} onClick={() => state.setBet(state.bet * 2)}>
+            2× bet
+          </button>
+          <button type="button" className="btn btn-quiet" disabled={state.bet <= 0} onClick={() => state.setBet(0)}>
             Clear
           </button>
-          {mode === 'coach' && (
-            <button type="button" className="btn btn-quiet" onClick={() => state.setBet(suggestion.amount)}>
-              Use suggested ({chips(suggestion.amount)})
-            </button>
-          )}
-          <button type="button" className="btn btn-primary" onClick={state.deal} disabled={state.bet <= 0}>
-            Deal <kbd>Enter</kbd>
+          <div className="ramp-shortcuts" role="group" aria-label="Bet ramp shortcuts">
+            <span className="ramp-label">Ramp</span>
+            {RAMP_UNITS.map((u) => {
+              const suggested = mode === 'coach' && u === suggestion.units;
+              return (
+                <button
+                  key={u}
+                  type="button"
+                  className={`ramp-btn${state.bet === u * UNIT ? ' is-on' : ''}${suggested ? ' is-suggested' : ''}`}
+                  onClick={() => state.setBet(u * UNIT)}
+                  title={`${u} unit${u === 1 ? '' : 's'}: ${chips(u * UNIT)}`}
+                >
+                  {u}u
+                </button>
+              );
+            })}
+          </div>
+          <button type="button" className="btn btn-primary deal-btn" onClick={state.deal} disabled={state.bet <= 0}>
+            Deal {state.bet > 0 && chips(state.bet)} <kbd>Enter</kbd>
           </button>
         </div>
         {broke && (
