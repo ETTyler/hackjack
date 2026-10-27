@@ -228,13 +228,19 @@ async function playRound(): Promise<void> {
   }
 
   const tc = trueCount();
-  const suggested = betUnits(tc) * UNIT;
+  const units = betUnits(tc);
+  const suggested = units * UNIT;
   console.log();
   rule(`Round ${rounds + 1}`);
   console.log(
     `   Count     running ${bold(signed(count.value))}   true ${bold(signed(tc, 1))}   ${dim(`~${shoe.estimateDecksRemaining()} decks left`)}`,
   );
   console.log(`   Bankroll  ${bankroll}`);
+  if (units > 1) {
+    console.log(
+      `   ${yellow(bold('▲ RAISE'))}   true count ${bold(signed(tc, 1))} → ${bold(`${units} units`)} = ${yellow(bold(String(suggested)))} ${dim(`(minimum ${UNIT})`)}`,
+    );
+  }
 
   let bet = 0;
   while (bet <= 0) {

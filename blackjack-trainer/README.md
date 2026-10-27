@@ -21,7 +21,7 @@ npm run play     # play rounds in the terminal
 
 ## Terminal practice table
 
-`npm run play` deals from an 8-deck shoe with play chips. Before every round it shows the Hi-Lo running count, true count and decks left, and suggests a bet from the ramp. Before every decision (including insurance) it shows the suggested move and why: basic strategy or a count deviation. Press Enter to take the suggestion, or type a key to choose something else; a different choice is flagged. At the end it prints a session summary and the seed so you can replay the same shoe.
+`npm run play` deals from an 8-deck shoe with play chips. Before every round it shows the Hi-Lo running count, true count and decks left, and suggests a bet from the ramp; when the count calls for more than the minimum, a highlighted RAISE line shows the true count, units and amount. Before every decision (including insurance) it shows the suggested move and why: basic strategy or a count deviation. Press Enter to take the suggestion, or type a key to choose something else; a different choice is flagged. At the end it prints a session summary and the seed so you can replay the same shoe.
 
 ```bash
 npm run play -- --seed 42 --h17 --6to5 --surrender
