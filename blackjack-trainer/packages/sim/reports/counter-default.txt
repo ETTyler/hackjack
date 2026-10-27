@@ -1,0 +1,12 @@
+Rules       8 decks, S17, DAS, split to 4, no surrender, 3:2, 75% penetration
+Strategy    bet ramp 1–12 units, Illustrious 18 + Fab 4, insurance at +3
+Rounds      100,000,000 (seed 2026, 54.1s)
+
+Edge        +0.352% ± 0.018 (1 SE; − = house edge)
+Average bet 1.48 units
+EV / 100    +0.52 units
+SD / 100    26.8 units
+N0          262,646 rounds
+Risk of ruin 23.3% for a 1,000-unit bankroll (long run)
+            0.0% of 9,984 sessions of 10,000 rounds went broke
+Drawdown    median 276, 95th percentile 555 units per 10,000-round session

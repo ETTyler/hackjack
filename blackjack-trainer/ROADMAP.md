@@ -16,10 +16,10 @@ Gate: the engine must pass simulation (phase 2) before any vision work starts.
 - [x] Round engine: deal, insurance, splits/resplits up to the rule limit, dealer play, settlement incl. 3:2 / 6:5
 
 ## Phase 2 — Simulator validation (weeks 2–3)
-- [ ] Monte Carlo runner on Node worker threads, seeded
-- [ ] Flat-bet control: house edge near published figures per rule set
-- [ ] Bet-ramp runs: EV/100 hands, player edge, SD/100, N0, risk of ruin, max drawdown
-- [ ] Rule-toggle comparison report
+- [x] Monte Carlo runner on Node worker threads, seeded (`packages/sim`; result independent of core count)
+- [x] Flat-bet control: house edge near published figures per rule set (100M rounds each; 9/9 checks pass vs Wizard of Odds rule variations; see `packages/sim/reports/validation.md`)
+- [x] Bet-ramp runs: EV/100 hands, player edge, SD/100, N0, risk of ruin, max drawdown (`packages/sim/reports/counter-default.txt`)
+- [x] Rule-toggle comparison report (`packages/sim/reports/counter-rules.md`)
 
 ## Phase 3 — Practice table + trainer UI (weeks 3–5)
 - [ ] Next.js app consuming @bj/engine

@@ -1,0 +1,17 @@
+{
+  "name": "@bj/sim",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "src/index.ts",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "sim": "tsx src/cli.ts run",
+    "compare": "tsx src/cli.ts compare",
+    "validate": "tsx src/cli.ts compare --strategy flat --check"
+  },
+  "dependencies": {
+    "@bj/engine": "*"
+  }
+}
