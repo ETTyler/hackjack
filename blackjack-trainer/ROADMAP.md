@@ -11,7 +11,7 @@ Gate: the engine must pass simulation (phase 2) before any vision work starts.
 - [x] Illustrious 18, Fab 4, insurance index
 - [x] Count-based bet ramp (1–12 units)
 - [x] Verify every deviation index against a published source (Wizard of Odds Hi-Lo guide: all 18 + Fab 4 match)
-- [ ] H17 deviation indices
+- [x] H17 deviation indices (Blackjack Trainer H17 chart, cross-checked with blackjackstrategy.io)
 - [x] Full chart tests: every cell of the S17 and H17 charts (DAS / no DAS, surrender / none), checked against Wizard of Odds 4–8 deck strategy
 - [x] Round engine: deal, insurance, splits/resplits up to the rule limit, dealer play, settlement incl. 3:2 / 6:5
 
