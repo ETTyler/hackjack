@@ -1,0 +1,12 @@
+export * from './cards';
+export * from './rng';
+export * from './rules';
+export * from './shoe';
+export * from './hand';
+export * from './count';
+export * from './round';
+export * from './strategy/types';
+export { basicStrategy } from './strategy/basic';
+export * from './strategy/deviations';
+export { recommend } from './strategy/recommend';
+export * from './strategy/betting';

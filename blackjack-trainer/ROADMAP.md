@@ -1,0 +1,42 @@
+# Roadmap
+
+Gate: the engine must pass simulation (phase 2) before any vision work starts.
+
+## Phase 1 — Engine + strategy tables (weeks 1–2)
+- [x] Monorepo scaffold, TypeScript strict, Vitest
+- [x] Cards, seeded RNG, configurable rules, shoe with cut card and decks-remaining estimate
+- [x] Hand evaluation (soft/hard, naturals, pairs)
+- [x] Hi-Lo and Wong Halves running/true count
+- [x] Basic strategy generated from rules (S17/H17, DAS, late surrender, resplit limits via canSplit)
+- [x] Illustrious 18, Fab 4, insurance index
+- [x] Count-based bet ramp (1–12 units)
+- [ ] Verify every deviation index against a published source
+- [ ] H17 deviation indices
+- [ ] Full chart tests: every cell of the S17 and H17 charts, not spot checks
+- [x] Round engine: deal, insurance, splits/resplits up to the rule limit, dealer play, settlement incl. 3:2 / 6:5
+
+## Phase 2 — Simulator validation (weeks 2–3)
+- [ ] Monte Carlo runner on Node worker threads, seeded
+- [ ] Flat-bet control: house edge near published figures per rule set
+- [ ] Bet-ramp runs: EV/100 hands, player edge, SD/100, N0, risk of ruin, max drawdown
+- [ ] Rule-toggle comparison report
+
+## Phase 3 — Practice table + trainer UI (weeks 3–5)
+- [ ] Next.js app consuming @bj/engine
+- [ ] Play-chips table, live-dealer-style pacing, rule settings panel
+- [ ] Trainer overlay: commit-then-reveal, counts toggle, bet suggestion
+- [ ] Drills: count down a deck, true-count conversion, deviation flashcards
+
+## Phase 4 — Vision on synthetic frames (weeks 5–6)
+- [ ] FastAPI + YOLOv8 service, WebSocket stream
+- [ ] Screenshot pipeline from the practice table with engine labels
+- [ ] Precision/recall and count-drift metrics
+
+## Phase 5 — Vision on real cards (weeks 6–8)
+- [ ] Camera capture over a dealing mat, frame-to-frame tracking
+- [ ] Tap-to-correct fallback, corrections saved as training data
+- [ ] Drift target: zero in 95% of shoes
+
+## Phase 6 — Drills, stats, write-up (weeks 8–9)
+- [ ] Stats store (Postgres/Drizzle), dashboard
+- [ ] Portfolio write-up with simulator and drift results
