@@ -974,6 +974,13 @@ input[inputmode] {
   --chip: #e9e5da;
   --chip-ink: #2b2a26;
 }
+.chip-500 {
+  --chip: #6b3fa0;
+}
+.chip-1000 {
+  --chip: #d9a521;
+  --chip-ink: #2a1e05;
+}
 
 .stack-chip,
 .tray-chip {
@@ -1022,18 +1029,12 @@ input[inputmode] {
   border-width: 2px;
 }
 
-.chip-stack-captioned {
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 3px;
+.chip-stack-md .chip-long {
+  font-size: 0.62rem;
 }
 
-.stack-caption {
-  font-size: 0.72rem;
-  font-weight: 700;
-  color: rgba(255, 255, 255, 0.9);
-  font-variant-numeric: tabular-nums;
+.chip-stack-sm .chip-long {
+  font-size: 0.5rem;
 }
 
 .hand-chips {

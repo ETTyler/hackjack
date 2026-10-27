@@ -19,3 +19,12 @@ export function toChips(amount: number): Denomination[] {
 }
 
 export const sumChips = (chips: readonly number[]) => chips.reduce((s, c) => s + c, 0);
+
+/** Colour tiers for a stack's total: the chip denominations plus casino purple (500) and gold (1,000). */
+export const TIERS = [1000, 500, ...DENOMINATIONS] as const;
+export type Tier = (typeof TIERS)[number];
+
+/** The colour for a total: the largest tier it reaches (1,000 gold, 500 purple, 100 black, 50 red, 25 green, 10 blue, 5 orange). */
+export function chipTier(amount: number): Tier {
+  return TIERS.find((t) => amount >= t) ?? 1;
+}

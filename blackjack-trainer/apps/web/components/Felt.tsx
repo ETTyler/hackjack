@@ -92,13 +92,8 @@ export function Felt({ table, revealed, dealing, betting }: Props) {
                 <div className="hand-meta">
                   {cards.length > 0 && <span className="total-badge">{totalLabel(cards, natural)}</span>}
                   <span className="hand-chips" title={`Bet ${formatChips(hand.bet)}`}>
-                    <ChipStack
-                      amount={hand.bet}
-                      size="sm"
-                      caption={formatChips(hand.bet)}
-                      motion={result && result.net < 0 ? 'sweep' : 'none'}
-                    />
-                    {result && result.net > 0 && <ChipStack amount={result.net} size="sm" caption={`+${formatChips(result.net)}`} motion="pay" />}
+                    <ChipStack amount={hand.bet} size="sm" motion={result && result.net < 0 ? 'sweep' : 'none'} />
+                    {result && result.net > 0 && <ChipStack amount={result.net} size="sm" motion="pay" />}
                   </span>
                   {result && (
                     <span className={`outcome outcome-${result.net > 0 ? 'win' : result.net < 0 ? 'lose' : 'push'}`}>

@@ -15,7 +15,7 @@ export function PracticeTable() {
   const state = useTable();
   const { table } = state;
 
-  // Keyboard: Enter deals, H S D P R play, Y / N answer insurance.
+  // Keyboard: Enter deals, Backspace takes back a chip, H S D P R play, Y / N answer insurance.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement;
@@ -24,6 +24,9 @@ export function PracticeTable() {
       // Enter on a focused button already presses that button.
       if (key === 'enter') {
         if (!target.closest('button')) state.deal();
+      }
+      else if (key === 'backspace') {
+        if (!state.table?.inRound) state.removeChip();
       }
       else if (key === 'y') state.insure(true);
       else if (key === 'n') state.insure(false);

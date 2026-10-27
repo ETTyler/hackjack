@@ -24,6 +24,9 @@ export function Controls({ state }: { state: TableState }) {
           <button type="button" className="btn btn-quiet" disabled={state.bet <= 0} onClick={() => state.setBet(state.bet * 2)}>
             2× bet
           </button>
+          <button type="button" className="btn btn-quiet" disabled={state.betChips.length === 0} onClick={state.removeChip}>
+            Undo <kbd>⌫</kbd>
+          </button>
           <button type="button" className="btn btn-quiet" disabled={state.bet <= 0} onClick={() => state.setBet(0)}>
             Clear
           </button>
