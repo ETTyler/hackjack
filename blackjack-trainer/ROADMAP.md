@@ -10,7 +10,7 @@ Gate: the engine must pass simulation (phase 2) before any vision work starts.
 - [x] Basic strategy generated from rules (S17/H17, DAS, late surrender, resplit limits via canSplit)
 - [x] Illustrious 18, Fab 4, insurance index
 - [x] Count-based bet ramp (1–12 units)
-- [ ] Verify every deviation index against a published source
+- [x] Verify every deviation index against a published source (Wizard of Odds Hi-Lo guide: all 18 + Fab 4 match)
 - [ ] H17 deviation indices
 - [x] Full chart tests: every cell of the S17 and H17 charts (DAS / no DAS, surrender / none), checked against Wizard of Odds 4–8 deck strategy
 - [x] Round engine: deal, insurance, splits/resplits up to the rule limit, dealer play, settlement incl. 3:2 / 6:5

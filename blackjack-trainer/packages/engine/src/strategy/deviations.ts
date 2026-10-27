@@ -6,7 +6,9 @@ import type { Action, DecisionContext } from './types';
  * Hi-Lo index plays for multi-deck, dealer stands on soft 17.
  * At a true count >= index the player takes `atOrAbove`, otherwise `below`.
  *
- * TODO(phase 1): verify every index against a published source, and add H17 indices.
+ * Indices verified against the Wizard of Odds Hi-Lo guide (six-deck S17); see test/deviations.test.ts.
+ * TODO(phase 1): add H17 indices. Under H17 these S17 indices are still applied, so e.g. 11 vs A
+ * is hit below +1 even though H17 basic strategy doubles it.
  */
 export interface Deviation {
   name: string;
