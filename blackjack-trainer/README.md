@@ -1,6 +1,6 @@
 # Blackjack Counting Trainer
 
-A practice tool that reads real cards through a camera, tracks the Hi-Lo count, and teaches optimal play on a play-chips table. No real money, no payment integration.
+A practice tool that tracks the Hi-Lo count and teaches optimal play on a play-chips table. Reading real cards through a camera is planned (phase 4). No real money, no payment integration.
 
 ## Structure
 
