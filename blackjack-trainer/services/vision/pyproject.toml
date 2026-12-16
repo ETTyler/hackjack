@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hackjack-vision"
+version = "0.1.0"
+description = "Card recognition service for the HackJack trainer: detections over HTTP and WebSocket, dataset tools and accuracy metrics."
+requires-python = ">=3.12"
+dependencies = [
+  "fastapi>=0.115",
+  "uvicorn[standard]>=0.30",
+  "pillow>=10.4",
+  "python-multipart>=0.0.9",
+]
+
+[project.optional-dependencies]
+# Ultralytics YOLO is AGPL-3.0 and pulls in PyTorch (~2 GB), so it is opt-in.
+yolo = ["ultralytics>=8.3"]
+dev = ["pytest>=8.3", "httpx2>=2.18"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

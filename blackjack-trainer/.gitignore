@@ -6,3 +6,7 @@ __pycache__
 .next
 *.tsbuildinfo
 next-env.d.ts
+services/vision/data/
+.venv/
+.pytest_cache/
+*.egg-info/

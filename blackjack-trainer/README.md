@@ -7,8 +7,9 @@ A practice tool that tracks the Hi-Lo count and teaches optimal play on a play-c
 ```
 packages/engine    TypeScript engine: shoe, rules, counting, basic strategy, deviations, bet ramp
 packages/sim       Monte Carlo simulator on worker threads: edge, EV, SD, N0, risk of ruin, drawdown
-apps/web           Next.js practice table, trainer overlay and drills
-services/vision    Python FastAPI + YOLOv8 card recognition (phase 4)
+packages/stats     Phase 6 skeleton: recorded stats and dashboard summaries
+apps/web           Next.js practice table, trainer overlay, drills, and synthetic frame capture
+services/vision    Python card recognition service, dataset tools and metrics (phase 4 onwards)
 ```
 
 ## Getting started

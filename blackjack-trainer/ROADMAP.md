@@ -28,15 +28,15 @@ Gate: the engine must pass simulation (phase 2) before any vision work starts.
 - [x] Drills: count down a deck, true-count conversion, deviation flashcards
 
 ## Phase 4 — Vision on synthetic frames (weeks 5–6)
-- [ ] FastAPI + YOLOv8 service, WebSocket stream
-- [ ] Screenshot pipeline from the practice table with engine labels
-- [ ] Precision/recall and count-drift metrics
+- [ ] FastAPI + YOLOv8 service, WebSocket stream (scaffolded: service, /detect, /stream, pluggable detector with optional Ultralytics; needs a trained model)
+- [x] Screenshot pipeline from the practice table with engine labels (`npm run capture`, YOLO export in `hackjack_vision.dataset`)
+- [ ] Precision/recall and count-drift metrics (implemented in `hackjack_vision.metrics`; to run once a model is trained)
 
 ## Phase 5 — Vision on real cards (weeks 6–8)
-- [ ] Camera capture over a dealing mat, frame-to-frame tracking
-- [ ] Tap-to-correct fallback, corrections saved as training data
+- [ ] Camera capture over a dealing mat, frame-to-frame tracking (skeleton: `tracking.py` interface, web `lib/vision-client.ts`)
+- [ ] Tap-to-correct fallback, corrections saved as training data (skeleton: `corrections.py` record store)
 - [ ] Drift target: zero in 95% of shoes
 
 ## Phase 6 — Drills, stats, write-up (weeks 8–9)
-- [ ] Stats store (Postgres/Drizzle), dashboard
+- [ ] Stats store (Postgres/Drizzle), dashboard (skeleton: `packages/stats` records, store interface, in-memory store, summaries)
 - [ ] Portfolio write-up with simulator and drift results

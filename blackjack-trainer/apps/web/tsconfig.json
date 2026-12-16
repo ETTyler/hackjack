@@ -10,6 +10,6 @@
     "incremental": true,
     "plugins": [{ "name": "next" }]
   },
-  "include": ["next-env.d.ts", "app", "components", "lib", "test", ".next/types/**/*.ts"],
+  "include": ["next-env.d.ts", "app", "components", "lib", "scripts", "test", ".next/types/**/*.ts"],
   "exclude": ["node_modules"]
 }
