@@ -27,10 +27,15 @@ Gate: the engine must pass simulation (phase 2) before any vision work starts.
 - [x] Trainer overlay: commit-then-reveal (Test mode), counts toggle with count check, bet suggestion
 - [x] Drills: count down a deck, true-count conversion, deviation flashcards
 
-## Phase 4 — Vision on synthetic frames (weeks 5–6)
-- [ ] FastAPI + YOLOv8 service, WebSocket stream (scaffolded: service, /detect, /stream, pluggable detector with optional Ultralytics; needs a trained model)
-- [x] Screenshot pipeline from the practice table with engine labels (`npm run capture`, YOLO export in `hackjack_vision.dataset`)
-- [ ] Precision/recall and count-drift metrics (implemented in `hackjack_vision.metrics`; to run once a model is trained)
+## Phase 4 — Vision model from public datasets (weeks 5–6)
+The model trains on public datasets of labelled real-card photos, because screenshots of the web table are too
+clean and uniform to transfer to a camera. The table screenshots stay as a test harness with exact answers.
+- [ ] FastAPI service, WebSocket stream (scaffolded: service, /detect, /stream, pluggable detector with optional Ultralytics; needs a trained model)
+- [x] Test harness: engine-labelled screenshots from the practice table (`npm run capture`), for checking tracking and count drift, not for training
+- [ ] Import a public dataset (Augmented Startups Playing Cards: public domain, 10,100 images, corner-index boxes), mapping `10` to `T`
+- [ ] Label 100–200 frames of your own deck under the camera as the validation set
+- [ ] Train a first YOLO model; report precision/recall on your validation frames (metrics implemented in `hackjack_vision.metrics`)
+- [ ] Switch the test harness to corner-index boxes to match the model
 
 ## Phase 5 — Vision on real cards (weeks 6–8)
 - [ ] Camera capture over a dealing mat, frame-to-frame tracking (skeleton: `tracking.py` interface, web `lib/vision-client.ts`)
