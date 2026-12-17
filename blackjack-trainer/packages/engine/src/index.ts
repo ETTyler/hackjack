@@ -10,3 +10,7 @@ export { basicStrategy } from './strategy/basic';
 export * from './strategy/deviations';
 export { recommend } from './strategy/recommend';
 export * from './strategy/betting';
+export * from './exact/composition';
+export * from './exact/dealer';
+export * from './exact/player';
+export * from './exact/edge';

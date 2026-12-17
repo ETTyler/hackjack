@@ -9,7 +9,9 @@
     "typecheck": "tsc --noEmit",
     "sim": "tsx src/cli.ts run",
     "compare": "tsx src/cli.ts compare",
-    "validate": "tsx src/cli.ts compare --strategy flat --check"
+    "validate": "tsx src/cli.ts compare --strategy flat --check",
+    "calibrate": "tsx src/cli.ts calibrate",
+    "perfect": "tsx src/cli.ts perfect"
   },
   "dependencies": {
     "@bj/engine": "*"

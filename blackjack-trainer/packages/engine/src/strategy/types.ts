@@ -16,6 +16,7 @@ export interface DecisionContext {
 
 export interface Recommendation {
   action: Action;
-  source: 'basic' | 'deviation';
+  /** basic: the strategy chart; deviation: a count index play; exact: computed from the exact cards left. */
+  source: 'basic' | 'deviation' | 'exact';
   reason: string;
 }

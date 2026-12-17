@@ -52,6 +52,23 @@ npm run validate                                        # flat-bet run checked a
 
 Strategies: `flat` (1 unit, basic strategy: the house-edge control), `ramp` (bet ramp, basic strategy), `counter` (bet ramp, Illustrious 18 + Fab 4, insurance at +3). Rule flags: `--decks N`, `--h17`, `--no-das`, `--surrender`, `--rsa`, `--no-resplit`, `--6to5`, `--penetration 0.75`. Risk of ruin and drawdown use `--bankroll` (units, default 1,000) and `--session` (rounds, default 10,000).
 
+### Perfect information
+
+How much better than Hi-Lo is it possible to do, knowing every card that has been dealt? The engine can track the
+exact unseen cards (`CompositionTracker`), work out the dealer's exact odds of every final hand (`dealerOutcomes`,
+which matches the Wizard of Odds dealer tables to five decimal places), and value every move exactly
+(`moveValues`, `exactRecommend`). For betting, the simulator fits each card value's effect on the edge from
+simulated rounds (`npm run calibrate`), giving an exact-composition edge estimate (`estimateEdge`).
+
+```bash
+npm run calibrate -- --rounds 200M     # fit the edge model for these rules (rule flags as above)
+npm run perfect -- --rounds 10M        # Hi-Lo against exact play and exact betting, side by side
+```
+
+Exact play is about 40 times slower than a count, so `perfect` runs take tens of minutes. Two standard simplifications
+keep it practical: the dealer's odds are worked out once per decision, and splits are valued as two independent hands
+with no resplits. On the default 8-deck table, 10 million rounds each: Hi-Lo with index plays makes +0.38%, exact play with the Hi-Lo bet ramp +0.60%, and exact play with exact betting +0.65% ([`reports/perfect-8d.md`](packages/sim/reports/perfect-8d.md)). How it works, with the maths: [`docs/perfect-play-maths.md`](docs/perfect-play-maths.md). This is a research tool: using any device to track cards in a casino is illegal in many places.
+
 Validation compares the simulated effect of each rule change with the [Wizard of Odds rule-variation figures](https://wizardofodds.com/games/blackjack/rule-variations/), which use the same default table. The latest results are in `packages/sim/reports/`.
 
 ## Engine quick look

@@ -1,4 +1,5 @@
-import type { Rules } from '@bj/engine';
+import { VALUE_LABELS, type Rules } from '@bj/engine';
+import type { FittedModel } from './calibrate';
 import type { ComparisonRow } from './compare';
 import type { StrategyName } from './play';
 import { BASELINE_HOUSE_EDGE, RULE_EFFECTS_SOURCE } from './published';
@@ -12,7 +13,49 @@ export const STRATEGY_LABELS: Record<StrategyName, string> = {
   flat: 'flat 1-unit bet, basic strategy',
   ramp: 'bet ramp 1–12 units, basic strategy',
   counter: 'bet ramp 1–12 units, Illustrious 18 + Fab 4, insurance at +3',
+  'exact-flat': 'flat 1-unit bet, exact play from the cards left',
+  'exact-play': 'Hi-Lo bet ramp, exact play from the cards left',
+  perfect: 'bet ramp from the exact-composition edge, exact play',
 };
+
+/** Side-by-side results for several strategies on one rule set. */
+export function formatStrategies(results: readonly SimResult[], title: string): string {
+  const r0 = results[0]!;
+  const lines = [
+    `# ${title}`,
+    '',
+    `${int(r0.stats.rounds)} rounds per strategy, seed ${r0.config.seed}. Rules: ${describeRules(r0.config.rules)}. Edge in percent of initial bets (± 1 SE).`,
+    '',
+    '| Strategy | Edge % | Average bet | EV / 100 (units) | SD / 100 (units) | N0 (rounds) |',
+    '| --- | --- | --- | --- | --- | --- |',
+    ...results.map(({ config, stats: s }) => {
+      const n0 = s.n0 === null ? 'no edge' : int(s.n0);
+      return `| ${STRATEGY_LABELS[config.strategy]} | ${edgeCell(s)} | ${s.avgBet.toFixed(2)} | ${signed(s.evPer100)} | ${s.sdPer100.toFixed(1)} | ${n0} |`;
+    }),
+  ];
+  return lines.join('\n');
+}
+
+/** The fitted edge model as a table of weights, beside the Hi-Lo tags for comparison. */
+export function formatEdgeModel(fitted: FittedModel, rules: Rules): string {
+  const { model, weightErrors } = fitted;
+  const hiLo = [-1, 1, 1, 1, 1, 1, 0, 0, 0, -1];
+  return [
+    `# Exact-composition edge model`,
+    '',
+    `Fitted on ${int(model.rounds)} flat-bet basic-strategy rounds. Rules: ${describeRules(rules)}.`,
+    `Off the top: ${signed(100 * model.intercept, 3)}%. Hi-Lo fit from the same rounds: edge ≈ ${signed(100 * model.tcIntercept, 3)}% + ${(100 * model.tcSlope).toFixed(3)}% × true count.`,
+    '',
+    'Each weight is the change in the player edge, in percentage points, for one card of that value per deck missing beyond its share. The 8 is the reference, and the weights are shifted so a whole deck sums to zero, as published effects of removal are.',
+    '',
+    '| Value | Weight (pts) | ± SE | Hi-Lo tag |',
+    '| --- | --- | --- | --- |',
+    ...VALUE_LABELS.map((v, i) => {
+      const se = weightErrors[i];
+      return `| ${v === 'T' ? '10' : v} | ${signed(100 * model.weights[i]!, 3)} | ${se === null || se === undefined ? 'reference' : (100 * se).toFixed(3)} | ${signed(hiLo[i]!, 0)} |`;
+    }),
+  ].join('\n');
+}
 
 export function describeRules(r: Rules): string {
   const resplit = r.resplit === 'none' ? 'no resplit' : r.resplit === 'four' ? 'split to 4' : 'unlimited resplits';

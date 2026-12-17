@@ -8,6 +8,36 @@ export interface Tally {
   /** Largest peak-to-trough fall within each completed session. */
   drawdowns: number[];
   ruinedSessions: number;
+  /** Calibration runs only: sums for fitting each round's result on what was known before it was dealt. */
+  fit?: FitSums;
+}
+
+/**
+ * Least-squares sums. `x` is [1, composition features without the reference value]; `tc` holds the sums
+ * for the one-variable Hi-Lo fit of result on true count.
+ */
+export interface FitSums {
+  n: number;
+  xtx: number[];
+  xty: number[];
+  tc: { sx: number; sxx: number; sy: number; sxy: number };
+}
+
+export function emptyFit(dim: number): FitSums {
+  return { n: 0, xtx: new Array<number>(dim * dim).fill(0), xty: new Array<number>(dim).fill(0), tc: { sx: 0, sxx: 0, sy: 0, sxy: 0 } };
+}
+
+export function addToFit(fit: FitSums, x: readonly number[], trueCount: number, y: number): void {
+  const d = x.length;
+  for (let i = 0; i < d; i++) {
+    fit.xty[i]! += x[i]! * y;
+    for (let j = 0; j < d; j++) fit.xtx[i * d + j]! += x[i]! * x[j]!;
+  }
+  fit.n++;
+  fit.tc.sx += trueCount;
+  fit.tc.sxx += trueCount * trueCount;
+  fit.tc.sy += y;
+  fit.tc.sxy += trueCount * y;
 }
 
 export function emptyTally(): Tally {
@@ -23,6 +53,16 @@ export function mergeTallies(tallies: readonly Tally[]): Tally {
     out.sumSquares += t.sumSquares;
     out.ruinedSessions += t.ruinedSessions;
     for (const d of t.drawdowns) out.drawdowns.push(d);
+    if (t.fit) {
+      const f = (out.fit ??= emptyFit(t.fit.xty.length));
+      f.n += t.fit.n;
+      t.fit.xtx.forEach((v, i) => (f.xtx[i]! += v));
+      t.fit.xty.forEach((v, i) => (f.xty[i]! += v));
+      f.tc.sx += t.fit.tc.sx;
+      f.tc.sxx += t.fit.tc.sxx;
+      f.tc.sy += t.fit.tc.sy;
+      f.tc.sxy += t.fit.tc.sxy;
+    }
   }
   return out;
 }

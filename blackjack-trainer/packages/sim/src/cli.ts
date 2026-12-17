@@ -4,15 +4,20 @@
  *   npm run sim -- [--strategy flat|ramp|counter] [--rounds 10M] [--seed N] [rule flags]
  *   npm run compare -- [--strategy …] [--rounds …] [--out report.md]
  *   npm run validate -- [--rounds …]      flat-bet comparison checked against published figures; exits 1 on a miss
+ *   npm run calibrate -- [--rounds 20M] [rule flags]   fit the exact-composition edge model for these rules
+ *   npm run perfect -- [--rounds 10M] [rule flags]     Hi-Lo against perfect information, side by side
  *
  * Rule flags: --decks N, --h17, --no-das, --surrender, --rsa, --no-resplit, --6to5, --penetration 0.75
  * Run flags:  --workers N (0 = this thread), --bankroll N (units), --session N (rounds)
  */
-import { writeFileSync } from 'node:fs';
-import { DEFAULT_RULES, type Rules } from '@bj/engine';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { DEFAULT_RULES, type EdgeModel, type Rules } from '@bj/engine';
+import { fitEdgeModel } from './calibrate';
 import { compareRules } from './compare';
 import { STRATEGIES, type StrategyName } from './play';
-import { formatComparison, formatRun } from './report';
+import { formatComparison, formatEdgeModel, formatRun, formatStrategies } from './report';
 import { simulate } from './run';
 
 const [command = 'run', ...args] = process.argv.slice(2);
@@ -36,19 +41,62 @@ if (!STRATEGIES.includes(strategy)) throw new Error(`--strategy must be one of $
 const seed = count(value('--seed'), 2026);
 const workers = value('--workers') === undefined ? {} : { workers: count(value('--workers'), 0) };
 
+const rulesFromFlags = (): Rules => ({
+  ...DEFAULT_RULES,
+  decks: count(value('--decks'), DEFAULT_RULES.decks),
+  penetration: Number(value('--penetration') ?? DEFAULT_RULES.penetration),
+  dealerHitsSoft17: has('--h17'),
+  doubleAfterSplit: !has('--no-das'),
+  surrender: has('--surrender') ? 'late' : 'none',
+  resplitAces: has('--rsa'),
+  resplit: has('--no-resplit') ? 'none' : DEFAULT_RULES.resplit,
+  blackjackPayout: has('--6to5') ? 1.2 : 1.5,
+});
+
+const REPORTS = resolve(dirname(fileURLToPath(import.meta.url)), '../reports');
+/** Edge models are fitted per rule set; this names the file for one. */
+const modelPath = (r: Rules) =>
+  resolve(
+    REPORTS,
+    `edge-model-${r.decks}d-${r.dealerHitsSoft17 ? 'h17' : 's17'}${r.doubleAfterSplit ? '' : '-nodas'}${r.surrender === 'late' ? '-ls' : ''}${r.resplitAces ? '-rsa' : ''}${r.resplit === 'none' ? '-noresplit' : ''}${r.blackjackPayout === 1.2 ? '-6to5' : ''}-pen${Math.round(r.penetration * 100)}.json`,
+  );
+
 async function main(): Promise<void> {
+  if (command === 'calibrate') {
+    const rules = rulesFromFlags();
+    const rounds = count(value('--rounds'), 20_000_000);
+    const result = await simulate({ rules, strategy: 'flat', rounds, seed, calibrate: true }, workers);
+    const t = result.tally;
+    const mean = t.net / t.rounds;
+    const fitted = fitEdgeModel(t.fit!, rules.decks, t.sumSquares / t.rounds - mean * mean);
+    mkdirSync(REPORTS, { recursive: true });
+    writeFileSync(modelPath(rules), `${JSON.stringify({ rules, ...fitted }, null, 2)}\n`);
+    console.log(formatEdgeModel(fitted, rules));
+    console.error(`\nSaved ${modelPath(rules)} (${result.seconds.toFixed(0)}s)`);
+    return;
+  }
+
+  if (command === 'perfect') {
+    const rules = rulesFromFlags();
+    const file = modelPath(rules);
+    if (!existsSync(file)) throw new Error(`No edge model for these rules: run calibrate with the same flags first (${file})`);
+    const edgeModel = (JSON.parse(readFileSync(file, 'utf8')) as { model: EdgeModel }).model;
+    const rounds = count(value('--rounds'), 10_000_000);
+    const results = [];
+    for (const strategy of ['flat', 'counter', 'exact-flat', 'exact-play', 'perfect'] as const) {
+      const r = await simulate({ rules, strategy, rounds, seed, edgeModel }, workers);
+      process.stderr.write(`  done: ${strategy} (${r.seconds.toFixed(0)}s)\n`);
+      results.push(r);
+    }
+    const report = formatStrategies(results, 'Hi-Lo against perfect information');
+    console.log(report);
+    const out = value('--out');
+    if (out) writeFileSync(out, `${report}\n`);
+    return;
+  }
+
   if (command === 'run') {
-    const rules: Rules = {
-      ...DEFAULT_RULES,
-      decks: count(value('--decks'), DEFAULT_RULES.decks),
-      penetration: Number(value('--penetration') ?? DEFAULT_RULES.penetration),
-      dealerHitsSoft17: has('--h17'),
-      doubleAfterSplit: !has('--no-das'),
-      surrender: has('--surrender') ? 'late' : 'none',
-      resplitAces: has('--rsa'),
-      resplit: has('--no-resplit') ? 'none' : DEFAULT_RULES.resplit,
-      blackjackPayout: has('--6to5') ? 1.2 : 1.5,
-    };
+    const rules = rulesFromFlags();
     const result = await simulate(
       {
         rules,
@@ -88,7 +136,7 @@ async function main(): Promise<void> {
     return;
   }
 
-  throw new Error(`unknown command "${command}" (use run or compare)`);
+  throw new Error(`unknown command "${command}" (use run, compare, calibrate or perfect)`);
 }
 
 await main();

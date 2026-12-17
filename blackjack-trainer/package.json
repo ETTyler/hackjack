@@ -13,7 +13,9 @@
     "compare": "npm run compare -w @bj/sim --",
     "validate": "npm run validate -w @bj/sim --",
     "web": "npm run dev -w @bj/web",
-    "capture": "npm run capture -w @bj/web --"
+    "capture": "npm run capture -w @bj/web --",
+    "calibrate": "npm run calibrate -w @bj/sim --",
+    "perfect": "npm run perfect -w @bj/sim --"
   },
   "devDependencies": {
     "@types/node": "^20.19.43",

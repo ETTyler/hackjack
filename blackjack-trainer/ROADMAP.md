@@ -20,6 +20,7 @@ Gate: the engine must pass simulation (phase 2) before any vision work starts.
 - [x] Flat-bet control: house edge near published figures per rule set (100M rounds each; 9/9 checks pass vs Wizard of Odds rule variations; see `packages/sim/reports/validation.md`)
 - [x] Bet-ramp runs: EV/100 hands, player edge, SD/100, N0, risk of ruin, max drawdown (`packages/sim/reports/counter-default.txt`)
 - [x] Rule-toggle comparison report (`packages/sim/reports/counter-rules.md`)
+- [x] Perfect-information comparison: exact play and exact-composition betting against Hi-Lo (`packages/sim/reports/perfect-8d.md`, explained in `docs/perfect-play-maths.md`)
 
 ## Phase 3 — Practice table + trainer UI (weeks 3–5)
 - [x] Next.js app consuming @bj/engine (`apps/web`, Next 16, React 19)
