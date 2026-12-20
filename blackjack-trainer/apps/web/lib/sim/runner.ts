@@ -102,22 +102,42 @@ export function startRun(input: SimConfig, options: RunOptions): RunHandle {
     return mergeTallies(parts);
   };
 
+  /** Rounds played so far, without merging tallies. */
+  const roundsSoFar = () => {
+    let n = 0;
+    for (let i = 0; i < jobs.length; i++) n += (finished[i] ?? running.get(i))?.rounds ?? 0;
+    return n;
+  };
+  // A history point is kept at least every 1% of the run, as well as at every report, so runs that finish
+  // faster than the report throttle still have a convergence curve.
+  const historyStep = Math.max(1, Math.floor(config.rounds / 100));
+  const record = (tally: Tally, stats: Stats, seconds: number) => {
+    if (tally.rounds <= 0) return;
+    const last = history.at(-1);
+    if (!last || last.rounds !== tally.rounds) {
+      history.push({ rounds: tally.rounds, seconds, edgePct: stats.edgePct, edgeSePct: stats.edgeSePct, evPer100: stats.evPer100, sdPer100: stats.sdPer100 });
+    }
+  };
+
   const report = (force: boolean) => {
     const t = now();
-    if (!options.onProgress || (!force && t - lastReport < throttle)) return;
+    const onProgress = options.onProgress;
+    if (!onProgress || (!force && t - lastReport < throttle)) {
+      const last = history.at(-1)?.rounds ?? 0;
+      if (roundsSoFar() - last >= historyStep) {
+        const tally = merged();
+        record(tally, summarize(tally, config.sessionLength, config.bankroll), (t - started) / 1000);
+      }
+      return;
+    }
     lastReport = t;
     const tally = merged();
     const stats = summarize(tally, config.sessionLength, config.bankroll);
     const seconds = (t - started) / 1000;
     const roundsPerSecond = seconds > 0 ? tally.rounds / seconds : 0;
-    if (tally.rounds > 0) {
-      const last = history.at(-1);
-      if (!last || last.rounds !== tally.rounds) {
-        history.push({ rounds: tally.rounds, seconds, edgePct: stats.edgePct, edgeSePct: stats.edgeSePct, evPer100: stats.evPer100, sdPer100: stats.sdPer100 });
-      }
-    }
+    record(tally, stats, seconds);
     const left = config.rounds - tally.rounds;
-    options.onProgress({
+    onProgress({
       config,
       roundsDone: tally.rounds,
       roundsTotal: config.rounds,

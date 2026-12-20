@@ -1,0 +1,248 @@
+.ring {
+  position: relative;
+  flex: none;
+}
+
+.ring svg {
+  display: block;
+}
+
+.ringArc {
+  transition: stroke-dasharray 0.35s ease-out;
+}
+
+.ringCenter {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.chart {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.chartHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.linkBtn {
+  margin-left: auto;
+  background: none;
+  border: 0;
+  padding: 4px 2px;
+  color: var(--accent);
+  cursor: pointer;
+  font-size: 0.82rem;
+}
+
+.linkBtn:hover {
+  text-decoration: underline;
+}
+
+.plot {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  outline: none;
+  border-radius: 8px;
+}
+
+.plot:focus-visible {
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+.plot svg {
+  display: block;
+  overflow: visible;
+}
+
+.grid {
+  stroke: var(--border);
+  stroke-width: 1;
+  opacity: 0.6;
+}
+
+.axis {
+  stroke: var(--border);
+  stroke-width: 1;
+}
+
+.tick {
+  fill: var(--faint);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ref {
+  stroke: var(--muted);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 4;
+}
+
+.refLabel {
+  fill: var(--muted);
+  font-size: 11px;
+}
+
+.crosshair {
+  stroke: var(--muted);
+  stroke-width: 1;
+  opacity: 0.7;
+}
+
+.endName {
+  fill: var(--muted);
+  font-size: 11px;
+}
+
+.endValue {
+  fill: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.pulse {
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.xTitle {
+  margin-top: 2px;
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--faint);
+}
+
+.tooltip {
+  position: absolute;
+  z-index: 5;
+  min-width: 170px;
+  max-width: 260px;
+  padding: 8px 10px;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 6px 24px rgb(0 0 0 / 0.45);
+  pointer-events: none;
+  font-size: 0.8rem;
+}
+
+.tipHead {
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.tipRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.tipRow strong {
+  color: var(--text);
+}
+
+.tipSe {
+  color: var(--muted);
+}
+
+.tipName {
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.barRow {
+  outline: none;
+  cursor: default;
+}
+
+.barRowOn path {
+  filter: brightness(1.15);
+}
+
+.barRow:focus-visible rect:first-child {
+  stroke: var(--accent);
+}
+
+.barLabel {
+  fill: var(--text);
+  font-size: 13px;
+}
+
+.barValue {
+  fill: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.whisker {
+  stroke: var(--text);
+  stroke-width: 1.5;
+  opacity: 0.75;
+}
+
+.tableWrap {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.table th,
+.table td {
+  padding: 6px 10px;
+  text-align: right;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.table th {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.table th:first-child,
+.table td:first-child {
+  text-align: left;
+}

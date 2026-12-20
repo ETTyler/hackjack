@@ -1,0 +1,35 @@
+.chartCard { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; margin-top: 14px; }
+.chartHead { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.chartTitle { margin: 0; font-size: 15px; }
+.chartSub { margin: 2px 0 0; color: var(--muted); font-size: 12.5px; }
+.toggles { display: flex; gap: 8px; align-items: center; }
+.segmented { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+.segmented button { background: transparent; color: var(--muted); border: 0; padding: 5px 10px; cursor: pointer; font: inherit; font-size: 12.5px; }
+.segmented .segOn, .segOn { background: var(--accent); color: #06121f; }
+.tableToggle { background: transparent; color: var(--muted); border: 1px solid var(--border); border-radius: 8px; padding: 5px 10px; cursor: pointer; font: inherit; font-size: 12.5px; }
+.tableToggle[aria-pressed='true'] { color: var(--text); border-color: var(--accent); }
+.legend { list-style: none; display: flex; gap: 14px; padding: 0; margin: 10px 0 0; flex-wrap: wrap; font-size: 12.5px; }
+.legend li { display: inline-flex; align-items: center; gap: 6px; }
+.lineKey { display: inline-block; width: 14px; height: 3px; border-radius: 2px; }
+.plotWrap { position: relative; margin-top: 8px; }
+.svg { display: block; width: 100%; height: auto; overflow: visible; }
+.empty { display: grid; place-items: center; color: var(--faint); font-size: 13px; }
+.grid { stroke: rgba(255, 255, 255, 0.07); }
+.axis { stroke: var(--border); }
+.tick { fill: var(--faint); font-size: 11px; }
+.axisName { fill: var(--faint); font-size: 11px; }
+.refLine { stroke: rgba(255, 255, 255, 0.35); stroke-dasharray: 4 4; }
+.refLabel { fill: var(--faint); font-size: 10.5px; }
+.leader { stroke: var(--faint); fill: none; stroke-width: 1; }
+.endLabel { fill: var(--muted); font-size: 11px; }
+.endValue { fill: var(--text); font-weight: 600; }
+.crosshair { stroke: rgba(255, 255, 255, 0.3); }
+.tooltip { position: absolute; pointer-events: none; background: #0b100e; border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; font-size: 12px; z-index: 5; transform: translateX(8px); }
+.tipHead { color: var(--muted); margin-bottom: 4px; }
+.tipRow { display: flex; gap: 8px; align-items: center; }
+.tipValue { font-variant-numeric: tabular-nums; font-weight: 600; }
+.tipSe, .tipName { color: var(--muted); }
+.tableScroll { overflow-x: auto; max-height: 260px; }
+.table { width: 100%; border-collapse: collapse; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.table th, .table td { padding: 4px 8px; text-align: right; border-bottom: 1px solid var(--border); }
+.table th:first-child, .table td:first-child { text-align: left; }

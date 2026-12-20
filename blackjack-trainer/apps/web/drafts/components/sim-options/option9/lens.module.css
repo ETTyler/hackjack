@@ -1,0 +1,1191 @@
+/* Option 9 · Bankroll & risk lens. Uses the app's CSS variables from globals.css. */
+
+.shell {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.side {
+  position: sticky;
+  top: 12px;
+  max-height: calc(100vh - 24px);
+  overflow-y: auto;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  scrollbar-width: thin;
+}
+
+.sideInner {
+  display: flex;
+  flex-direction: column;
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  min-width: 0;
+}
+
+.mutedText {
+  color: var(--muted);
+}
+
+.good {
+  color: var(--good);
+}
+
+.bad {
+  color: var(--bad);
+}
+
+.sectionTitle {
+  margin-top: 6px;
+}
+
+/* ── Side panel ─────────────────────────────────────────── */
+
+.group {
+  padding: 14px 16px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.group:last-child {
+  border-bottom: 0;
+}
+
+.group h2 {
+  margin-bottom: 8px;
+}
+
+.groupNote {
+  margin: 0 0 10px;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.stratList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.strat {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  gap: 8px;
+  align-items: start;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  cursor: pointer;
+  background: transparent;
+  transition: background 0.12s, border-color 0.12s;
+}
+
+.strat:hover {
+  background: var(--panel-2);
+}
+
+.stratOn {
+  background: var(--panel-2);
+  border-color: #3b4b44;
+}
+
+.strat input {
+  margin: 3px 0 0;
+  accent-color: var(--accent);
+}
+
+.swatch {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  margin-top: 5px;
+  flex: none;
+}
+
+.swatchSm {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  flex: none;
+}
+
+.stratText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.stratName {
+  font-weight: 600;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.stratDesc {
+  font-size: 0.78rem;
+  color: var(--muted);
+  line-height: 1.35;
+}
+
+.stratMeta {
+  font-size: 0.72rem;
+  color: var(--faint);
+  line-height: 1.3;
+}
+
+.slowTag {
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  padding: 1px 6px;
+  border-radius: 999px;
+  color: var(--gold);
+  border: 1px solid rgba(230, 189, 87, 0.45);
+  white-space: nowrap;
+}
+
+.callout {
+  margin: 10px 0 0;
+  padding: 9px 12px;
+  font-size: 0.8rem;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 8px;
+  background: var(--panel-2);
+}
+
+.main > .callout {
+  margin: 0;
+}
+
+.calloutWarn {
+  border-left-color: var(--gold);
+}
+
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin: 10px 0;
+}
+
+.rowLabel {
+  font-size: 0.82rem;
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+}
+
+.rowHint {
+  font-size: 0.72rem;
+  color: var(--faint);
+}
+
+.rowControl {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.input {
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 6px 9px;
+  font-variant-numeric: tabular-nums;
+}
+
+.input:focus-visible,
+.affix input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.inputBad {
+  border-color: var(--bad);
+}
+
+.inputSm {
+  width: 84px;
+}
+
+.input:disabled,
+.seg button:disabled,
+.quick button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.seg {
+  display: flex;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 2px;
+  gap: 2px;
+}
+
+.seg button {
+  flex: 1;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  padding: 4px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.seg button:hover:not(:disabled) {
+  color: var(--text);
+}
+
+.seg .segOn {
+  background: var(--panel-2);
+  color: var(--text);
+  box-shadow: inset 0 0 0 1px #3b4b44;
+}
+
+.penWrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.range {
+  flex: 1;
+  accent-color: var(--accent);
+}
+
+.penVal {
+  min-width: 38px;
+  text-align: right;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.quick {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.quick button {
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  cursor: pointer;
+}
+
+.quick button:hover:not(:disabled) {
+  color: var(--text);
+  border-color: #3b4b44;
+}
+
+.quick .quickOn {
+  color: var(--text);
+  background: var(--panel-2);
+  border-color: var(--accent);
+}
+
+.estimate {
+  margin: 12px 0 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* ── Plan bar ───────────────────────────────────────────── */
+
+.planBar {
+  display: grid;
+  grid-template-columns: minmax(180px, 1fr) auto auto;
+  gap: 18px;
+  align-items: center;
+  background: linear-gradient(135deg, var(--panel) 0%, var(--panel-2) 100%);
+}
+
+.planTitle h1 {
+  margin: 0;
+  font-size: 1.25rem;
+  color: var(--gold);
+}
+
+.planTitle p {
+  margin: 2px 0 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.planFields {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.planField {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.planField label {
+  font-size: 0.72rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.affix {
+  display: flex;
+  align-items: center;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0 8px;
+}
+
+.affix span {
+  color: var(--faint);
+  font-size: 0.9rem;
+}
+
+.affix input {
+  width: 82px;
+  border: 0;
+  background: transparent;
+  padding: 6px 4px;
+  font-weight: 600;
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+  border-radius: 6px;
+}
+
+.planHint {
+  font-size: 0.72rem;
+  color: var(--faint);
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  position: relative;
+}
+
+.actionsSub {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.btn {
+  border: 0;
+  border-radius: 10px;
+  padding: 10px 18px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btnRun {
+  background: var(--gold);
+  color: #1b1607;
+}
+
+.btnRun:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.btnRun:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btnStop {
+  background: transparent;
+  color: var(--bad);
+  box-shadow: inset 0 0 0 1.5px var(--bad);
+}
+
+.btnStop:hover {
+  background: rgba(240, 114, 114, 0.1);
+}
+
+.linkBtn {
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font-size: 0.8rem;
+  padding: 2px 0;
+  cursor: pointer;
+}
+
+.linkBtn:disabled {
+  color: var(--faint);
+  cursor: not-allowed;
+}
+
+.linkBtn:hover:not(:disabled) {
+  text-decoration: underline;
+}
+
+.toast {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  margin-top: 4px;
+  font-size: 0.75rem;
+  color: var(--text);
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  padding: 3px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+  z-index: 3;
+}
+
+/* ── Progress ───────────────────────────────────────────── */
+
+.progressHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.statusLine {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--faint);
+}
+
+.dot_running {
+  background: var(--accent);
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+.dot_done {
+  background: var(--good);
+}
+
+.dot_stopped {
+  background: var(--gold);
+}
+
+.dot_error {
+  background: var(--bad);
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dot_running {
+    animation: none;
+  }
+}
+
+.overallPct {
+  font-size: 1.9rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.track {
+  height: 8px;
+  margin: 12px 0 14px;
+  background: #24302b;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 999px;
+  transition: width 0.25s linear;
+}
+
+.pipeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 8px;
+}
+
+.stage {
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.stageNow {
+  border-color: var(--accent);
+}
+
+.stageTop {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.stageIdx {
+  font-size: 0.7rem;
+  color: var(--faint);
+  font-variant-numeric: tabular-nums;
+}
+
+.stageName {
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+  flex: 1;
+}
+
+.stageBar {
+  height: 4px;
+  background: #24302b;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.stageBar > div {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.25s linear;
+}
+
+.stageMeta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.nowRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  gap: 14px;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+.nowStats {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px 16px;
+}
+
+.kv {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.kv span {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.kv strong {
+  font-size: 0.9rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.sparkWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sparkLabel {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.spark {
+  width: 100%;
+  height: 56px;
+  display: block;
+}
+
+.sparkEmpty {
+  height: 56px;
+  display: flex;
+  align-items: center;
+  font-size: 0.75rem;
+  color: var(--faint);
+}
+
+.errorText {
+  color: var(--bad);
+  margin: 10px 0 0;
+}
+
+.runRules {
+  margin: -4px 2px 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.runRules strong {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.verdict {
+  border-left: 3px solid var(--gold);
+}
+
+.verdict p {
+  margin: 6px 0 0;
+  line-height: 1.55;
+}
+
+/* ── Strategy cards ─────────────────────────────────────── */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 12px;
+}
+
+.planCard {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.planLive {
+  border-color: #33536b;
+}
+
+.planHead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.planHead .swatch {
+  margin-top: 0;
+}
+
+.planName {
+  font-weight: 650;
+  flex: 1;
+  min-width: 0;
+}
+
+.badge {
+  font-size: 0.68rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.badgeLive {
+  color: var(--accent);
+  border-color: rgba(95, 180, 255, 0.5);
+}
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.heroLabel {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.heroValue {
+  font-size: 1.9rem;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.heroSub {
+  font-size: 0.78rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.cellGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  overflow: hidden;
+}
+
+.cell {
+  background: var(--panel);
+  padding: 7px 10px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.cellLabel {
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+
+.cellValue {
+  font-weight: 600;
+  font-size: 0.98rem;
+}
+
+.cellSub {
+  font-size: 0.7rem;
+  color: var(--faint);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.planFoot {
+  font-size: 0.72rem;
+  color: var(--faint);
+}
+
+.planWaiting {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+/* ── Charts ─────────────────────────────────────────────── */
+
+.chartGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.chartCard {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.chartHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.chartSub {
+  margin: 3px 0 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.chartTools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+}
+
+.chartBox {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+.chartBox svg {
+  display: block;
+  overflow: visible;
+}
+
+.chartEmpty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 20px;
+  color: var(--faint);
+  font-size: 0.85rem;
+  border: 1px dashed var(--border);
+  border-radius: 9px;
+}
+
+.chartNote {
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--faint);
+}
+
+.grid {
+  stroke: #26322d;
+  stroke-width: 1;
+}
+
+.tick {
+  fill: var(--muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.axisTitle {
+  fill: var(--faint);
+  font-size: 11px;
+}
+
+.refLine {
+  stroke: var(--muted);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 4;
+}
+
+.refText {
+  fill: var(--muted);
+  font-size: 11px;
+}
+
+.directLabel {
+  fill: var(--text);
+  font-size: 11.5px;
+  font-weight: 500;
+  pointer-events: none;
+  paint-order: stroke;
+  stroke: var(--panel);
+  stroke-width: 3px;
+}
+
+.rowName {
+  fill: var(--text);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.barValue {
+  fill: var(--text);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.point,
+.barG {
+  cursor: default;
+  outline: none;
+}
+
+.point:focus-visible circle:last-of-type,
+.barG:focus-visible path {
+  stroke: var(--text);
+  stroke-width: 2;
+}
+
+.crosshair {
+  stroke: var(--faint);
+  stroke-width: 1;
+  pointer-events: none;
+}
+
+.legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legendDot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.tooltip {
+  position: absolute;
+  pointer-events: none;
+  z-index: 4;
+  min-width: 190px;
+  background: #0b100e;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 0.78rem;
+  color: var(--muted);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.tooltip strong {
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.ttTitle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text);
+  font-weight: 600;
+  margin-bottom: 3px;
+}
+
+.ttKey,
+.lineKey {
+  display: inline-block;
+  width: 12px;
+  height: 2px;
+  border-radius: 1px;
+  flex: none;
+}
+
+.miniTable,
+.bigTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.miniTable th,
+.miniTable td,
+.bigTable th,
+.bigTable td {
+  text-align: right;
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.miniTable th:first-child,
+.miniTable td:first-child,
+.bigTable th:first-child {
+  text-align: left;
+}
+
+.miniTable thead th,
+.bigTable thead th {
+  color: var(--muted);
+  font-weight: 500;
+  font-size: 0.74rem;
+}
+
+.bigTable tbody th {
+  font-weight: 600;
+}
+
+.tableScroll {
+  overflow-x: auto;
+  margin-top: 8px;
+}
+
+.chartCard .miniTable {
+  display: block;
+  overflow-x: auto;
+}
+
+.fanControls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  border-radius: 999px;
+  padding: 4px 11px;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.pill:hover {
+  color: var(--text);
+}
+
+.pillOn {
+  color: var(--text);
+  background: var(--panel-2);
+  border-color: #3b4b44;
+}
+
+.horizon {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.fanSummary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px 16px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.fanSummary div {
+  display: flex;
+  flex-direction: column;
+}
+
+.fanSummary span {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.fanSummary strong {
+  font-size: 0.98rem;
+}
+
+.fanSummary p {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 0.75rem;
+}
+
+/* ── Responsive ─────────────────────────────────────────── */
+
+@media (max-width: 1180px) {
+  .planBar {
+    grid-template-columns: 1fr auto;
+  }
+  .planTitle {
+    grid-column: 1 / -1;
+  }
+  .chartGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .side {
+    position: static;
+    max-height: none;
+    order: 2;
+  }
+  .main {
+    order: 1;
+  }
+}
+
+@media (max-width: 620px) {
+  .planBar {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .nowRow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .card {
+    padding: 14px;
+  }
+  .affix input {
+    width: 70px;
+  }
+  .chartHead {
+    flex-direction: column;
+  }
+}
+
+.jump {
+  display: none;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  .jump {
+    display: inline;
+  }
+}
