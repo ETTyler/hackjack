@@ -1,0 +1,1431 @@
+/* Strategy race (simulator option 4). Uses the app's CSS variables from globals.css. */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-variant-numeric: normal;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.pm {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.swatch {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  flex: none;
+  vertical-align: middle;
+  margin-right: 6px;
+}
+
+.swatchLg {
+  composes: swatch;
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+}
+
+.statLabel {
+  display: block;
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--faint);
+  font-weight: 600;
+}
+
+/* ── Buttons & inputs ───────────────────────────────────── */
+
+.btn {
+  border: 1px solid var(--border);
+  background: var(--panel-2);
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btn:hover:not(:disabled) {
+  border-color: var(--muted);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btnGo {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #1b1607;
+}
+
+.btnGo:hover:not(:disabled) {
+  filter: brightness(1.08);
+  border-color: var(--gold);
+}
+
+.btnStop {
+  background: transparent;
+  border-color: var(--bad);
+  color: var(--bad);
+}
+
+.quick {
+  border: 1px solid var(--border);
+  background: transparent;
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 0.8rem;
+  color: var(--muted);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.quick:hover:not(:disabled) {
+  color: var(--text);
+  border-color: var(--muted);
+}
+
+.quickOn {
+  color: var(--text);
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+}
+
+.input,
+.select {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 8px;
+  width: 100%;
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.select {
+  width: auto;
+  margin-left: 8px;
+  padding: 4px 6px;
+}
+
+.input:focus,
+.select:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: -1px;
+}
+
+.inputBad {
+  border-color: var(--bad);
+}
+
+.segmented {
+  display: inline-flex;
+  flex-wrap: wrap;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.segmented button {
+  border: none;
+  background: transparent;
+  padding: 5px 10px;
+  font-size: 0.85rem;
+  color: var(--muted);
+  cursor: pointer;
+  border-right: 1px solid var(--border);
+}
+
+.segmented button:last-child {
+  border-right: none;
+}
+
+.segmented button:hover:not(:disabled) {
+  color: var(--text);
+}
+
+.segmented .segOn {
+  background: var(--panel-2);
+  color: var(--text);
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
+
+.range {
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+/* ── Settings bar ───────────────────────────────────────── */
+
+.bar {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.barRow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 14px;
+  flex-wrap: wrap;
+}
+
+.barTitle {
+  display: flex;
+  flex-direction: column;
+  min-width: 150px;
+}
+
+.barTitle h1 {
+  margin: 0;
+  font-size: 1.1rem;
+  color: var(--text);
+}
+
+.barSub {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.summary {
+  flex: 1 1 380px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 6px 10px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.summary:hover {
+  border-color: var(--muted);
+}
+
+.chipGroup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.chip {
+  font-size: 0.78rem;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--panel-2);
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.chipKey {
+  color: var(--text);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.summaryEdit {
+  margin-left: auto;
+  font-size: 0.8rem;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.barActions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.estimate {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.drawer {
+  border-top: 1px solid var(--border);
+  padding: 14px;
+  display: grid;
+  grid-template-columns: minmax(280px, 1.25fr) minmax(250px, 1fr) minmax(220px, 0.85fr);
+  gap: 18px;
+  max-height: calc(100vh - 160px);
+  overflow-y: auto;
+}
+
+.lockNote {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--gold);
+  font-size: 0.85rem;
+}
+
+.group {
+  border: none;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.group:disabled {
+  opacity: 0.55;
+}
+
+.group legend {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 0;
+  margin-bottom: 8px;
+}
+
+.stratList {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.stratCard {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+  background: var(--bg);
+}
+
+.stratCard input {
+  margin: 3px 0 0;
+  accent-color: var(--accent);
+}
+
+.stratCard .swatch {
+  margin: 4px 0 0;
+}
+
+.stratOn {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+  background: var(--panel-2);
+}
+
+.stratText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.stratName {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.stratDesc {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.stratMeta {
+  font-size: 0.72rem;
+  color: var(--faint);
+}
+
+.slowTag {
+  display: inline-block;
+  margin-left: 6px;
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  padding: 1px 6px;
+  border-radius: 999px;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  vertical-align: 1px;
+  white-space: nowrap;
+}
+
+.hint,
+.modelNote {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+  border-left: 2px solid var(--gold);
+  padding-left: 8px;
+}
+
+.modelNote strong {
+  color: var(--text);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.fieldLabel {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.fieldHelp {
+  font-size: 0.72rem;
+  color: var(--faint);
+}
+
+.penValue {
+  color: var(--text);
+  margin-left: 4px;
+}
+
+.penRow,
+.inline,
+.quickRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.penRow .range {
+  flex: 1 1 120px;
+  width: auto;
+}
+
+.inline .input {
+  flex: 1 1 100px;
+  width: auto;
+}
+
+/* ── Status strip ───────────────────────────────────────── */
+
+.status {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 10px 14px 12px;
+}
+
+.statusError {
+  border-color: var(--bad);
+}
+
+.statusTop {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 20px;
+  align-items: flex-end;
+  margin-bottom: 8px;
+}
+
+.statusHead {
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.statusFigures {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  font-size: 0.88rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.pipeline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 6px;
+}
+
+.pipeStep {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pipeLabel {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pipeNum {
+  display: inline-grid;
+  place-items: center;
+  width: 17px;
+  height: 17px;
+  flex: none;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  font-size: 0.68rem;
+}
+
+.pipeState {
+  margin-left: auto;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.pipeBar {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--panel-2);
+  overflow: hidden;
+}
+
+.pipeBar span {
+  display: block;
+  height: 100%;
+  transition: width 250ms linear;
+}
+
+.pipe_running .pipeLabel {
+  color: var(--text);
+}
+
+.pipe_running .pipeNum {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.pipe_done .pipeNum {
+  background: var(--panel-2);
+}
+
+.pipe_queued {
+  opacity: 0.55;
+}
+
+.calNote {
+  margin: 10px 0 0;
+  font-size: 0.82rem;
+  color: var(--muted);
+  border-left: 2px solid var(--gold);
+  padding-left: 8px;
+}
+
+.pulse {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--good);
+  flex: none;
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+/* ── Notices and result banner ──────────────────────────── */
+
+.notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 14px;
+  border-radius: var(--radius);
+  border: 1px dashed var(--border);
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.result {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: var(--radius);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--gold);
+}
+
+.resultMain {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  flex: 1 1 420px;
+}
+
+.resultLine {
+  font-size: 1.02rem;
+}
+
+.resultSub {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.resultActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ── Panels ─────────────────────────────────────────────── */
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  min-width: 0;
+  position: relative;
+}
+
+.panelHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 14px;
+  margin-bottom: 10px;
+}
+
+.panelControls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.panelNote {
+  font-size: 0.78rem;
+  color: var(--faint);
+  margin: 0;
+}
+
+.smallLabel {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.twoCol {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 14px;
+}
+
+.empty {
+  display: grid;
+  place-items: center;
+  color: var(--faint);
+  font-size: 0.88rem;
+  border: 1px dashed var(--border);
+  border-radius: 8px;
+  margin: 0;
+  padding: 16px;
+}
+
+.footnote {
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--faint);
+}
+
+/* ── Race (leaderboard lanes) ───────────────────────────── */
+
+.race {
+  --lane-h: 78px;
+  --cols: 250px minmax(0, 1fr) 280px;
+  position: relative;
+}
+
+.axisRow,
+.axisFoot {
+  display: grid;
+  grid-template-columns: var(--cols);
+  gap: 16px;
+  align-items: end;
+}
+
+.axisRow {
+  height: 22px;
+  border-bottom: 1px solid var(--border);
+}
+
+.axisTrack,
+.axisFootTrack,
+.gapAxis {
+  position: relative;
+  height: 100%;
+}
+
+.tick {
+  position: absolute;
+  bottom: 4px;
+  transform: translateX(-50%);
+  font-size: 0.72rem;
+  color: var(--faint);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  transition: left 450ms ease;
+}
+
+.axisSpacerRight {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--faint);
+  font-weight: 600;
+  padding-bottom: 4px;
+}
+
+.axisFoot {
+  margin-top: 6px;
+  height: 22px;
+  align-items: center;
+}
+
+.axisFootTrack {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.72rem;
+  color: var(--faint);
+}
+
+.zeroLabel {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--panel);
+  padding: 0 6px;
+  color: var(--muted);
+  white-space: nowrap;
+  transition: left 450ms ease;
+}
+
+.axisFoot .axisSpacerRight {
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 400;
+  font-size: 0.75rem;
+  color: var(--muted);
+  padding: 0;
+}
+
+.keyItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.keyDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--text);
+}
+
+.keyW1 {
+  width: 16px;
+  height: 2px;
+  background: var(--text);
+}
+
+.keyW2 {
+  width: 16px;
+  height: 2px;
+  background: var(--text);
+  opacity: 0.3;
+}
+
+.lanes {
+  position: relative;
+  height: calc(var(--n) * var(--lane-h));
+}
+
+.lane {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: var(--lane-h);
+  top: calc(var(--rank) * var(--lane-h));
+  display: grid;
+  grid-template-columns: var(--cols);
+  gap: 16px;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  transition:
+    top 650ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 300ms ease,
+    background-color 300ms ease;
+  outline: none;
+  border-radius: 6px;
+}
+
+.lane:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+.lane_running {
+  background: color-mix(in srgb, var(--panel-2) 70%, transparent);
+  box-shadow: inset 3px 0 0 var(--c);
+}
+
+.lane_queued {
+  opacity: 0.5;
+}
+
+.lane_error {
+  box-shadow: inset 3px 0 0 var(--bad);
+}
+
+.laneLabel {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) auto;
+  grid-template-rows: auto auto;
+  column-gap: 6px;
+  align-items: center;
+  padding-left: 8px;
+  min-width: 0;
+}
+
+.rank {
+  grid-row: 1 / 3;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.laneName {
+  display: flex;
+  align-items: center;
+  font-weight: 600;
+  font-size: 0.92rem;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.laneName > span[title] {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.laneEdge {
+  grid-column: 2 / 4;
+  font-size: 1.15rem;
+}
+
+.laneEdge strong {
+  font-weight: 700;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.badge_running {
+  color: var(--text);
+  border-color: var(--good);
+}
+
+.badge_done {
+  color: var(--text);
+  background: var(--panel-2);
+}
+
+.badge_stopped {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.badge_error {
+  border-color: var(--bad);
+  color: var(--bad);
+}
+
+.lock {
+  width: 10px;
+  height: 10px;
+}
+
+.track,
+.gapTrack {
+  position: relative;
+  height: 100%;
+}
+
+.grid {
+  position: absolute;
+  top: 14%;
+  bottom: 14%;
+  width: 1px;
+  background: var(--border);
+  transition: left 450ms ease;
+}
+
+.zero {
+  position: absolute;
+  top: 6%;
+  bottom: 6%;
+  width: 0;
+  border-left: 1.5px dashed var(--muted);
+  transition: left 450ms ease;
+}
+
+.w1,
+.w2 {
+  position: absolute;
+  top: 50%;
+  height: 2px;
+  transform: translateY(-50%);
+  background: var(--c);
+  transition:
+    left 450ms ease,
+    width 450ms ease;
+}
+
+.w2 {
+  opacity: 0.3;
+}
+
+.w1::before,
+.w1::after {
+  content: '';
+  position: absolute;
+  top: -5px;
+  width: 2px;
+  height: 12px;
+  background: var(--c);
+}
+
+.w1::before {
+  left: 0;
+}
+
+.w1::after {
+  right: 0;
+}
+
+.dot {
+  position: absolute;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: 0 0 0 2px var(--panel);
+  transform: translate(-50%, -50%);
+  transition: left 450ms ease;
+}
+
+.lane_running .dot {
+  box-shadow:
+    0 0 0 2px var(--panel),
+    0 0 0 5px color-mix(in srgb, var(--c) 35%, transparent);
+}
+
+.trackNote,
+.clipNote {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.trackNote {
+  background: color-mix(in srgb, var(--panel) 85%, transparent);
+  width: max-content;
+  margin: 0 auto;
+  padding: 0 8px;
+}
+
+.clipNote {
+  top: auto;
+  bottom: 10px;
+  transform: none;
+  font-size: 0.68rem;
+  color: var(--faint);
+}
+
+.progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 5px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--panel-2);
+  overflow: hidden;
+}
+
+.progress span {
+  display: block;
+  height: 100%;
+  background: var(--c);
+  opacity: 0.8;
+  transition: width 250ms linear;
+}
+
+.laneStats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px 8px;
+  font-size: 0.92rem;
+  font-variant-numeric: tabular-nums;
+  padding-right: 8px;
+}
+
+.laneStats .statLabel {
+  display: none;
+}
+
+.laneProgress {
+  grid-column: 1 / -1;
+  font-size: 0.74rem;
+  color: var(--faint);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── Tooltip ────────────────────────────────────────────── */
+
+.tooltip {
+  position: absolute;
+  z-index: 10;
+  transform: translate(-50%, calc(-100% - 12px));
+  pointer-events: none;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  width: max-content;
+  max-width: 300px;
+  font-size: 0.8rem;
+}
+
+.tooltipDown {
+  transform: translate(-50%, 0);
+}
+
+.tipValue {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.tipName {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  margin-bottom: 2px;
+}
+
+.tipRow {
+  color: var(--muted);
+}
+
+.tipLine {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+.tipSeries {
+  color: var(--muted);
+  margin-left: 6px;
+}
+
+.lineKey {
+  display: inline-block;
+  width: 14px;
+  height: 2px;
+  border-radius: 1px;
+  flex: none;
+}
+
+/* ── Gap panel ──────────────────────────────────────────── */
+
+.gapList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.gapRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.gapNames {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px;
+  font-size: 0.88rem;
+  min-width: 0;
+}
+
+.gapNames .swatch {
+  margin-right: 4px;
+}
+
+.gapValue {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.gapTrack {
+  grid-column: 1 / -1;
+  height: 26px;
+}
+
+.verdict {
+  grid-column: 1 / -1;
+  font-size: 0.82rem;
+}
+
+.tone_good {
+  color: var(--good);
+}
+
+.tone_bad {
+  color: var(--bad);
+}
+
+.tone_neutral {
+  color: var(--muted);
+}
+
+.provisional {
+  color: var(--faint);
+}
+
+.gapWaiting {
+  grid-column: 1 / -1;
+  font-size: 0.82rem;
+  color: var(--faint);
+}
+
+.gapAxis {
+  height: 20px;
+}
+
+.gapAxis .tick {
+  bottom: auto;
+  top: 3px;
+}
+
+.panelNote + .gapList {
+  margin-top: 4px;
+}
+
+/* ── Convergence chart ──────────────────────────────────── */
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.legendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.bandKey {
+  display: inline-block;
+  width: 14px;
+  height: 10px;
+  background: var(--muted);
+  opacity: 0.25;
+  border-radius: 2px;
+}
+
+.chartBox {
+  position: relative;
+  width: 100%;
+}
+
+.svg {
+  display: block;
+  touch-action: none;
+}
+
+.svgGrid {
+  stroke: var(--border);
+  stroke-width: 1;
+}
+
+.svgZero {
+  stroke: var(--muted);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 4;
+}
+
+.svgCross {
+  stroke: var(--faint);
+  stroke-width: 1;
+}
+
+.svgTick {
+  fill: var(--faint);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.svgRef {
+  fill: var(--muted);
+  font-size: 11px;
+}
+
+.svgLabel {
+  fill: var(--text);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.svgDot {
+  stroke: var(--panel);
+  stroke-width: 2;
+}
+
+/* ── Tables ─────────────────────────────────────────────── */
+
+.tableScroll {
+  overflow-x: auto;
+  max-height: 520px;
+}
+
+.chartBox .tableScroll {
+  max-height: 240px;
+}
+
+.table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.table th,
+.table td {
+  text-align: right;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.table th:first-child,
+.table td:first-child {
+  text-align: left;
+}
+
+.table thead th {
+  font-size: 0.75rem;
+  color: var(--muted);
+  font-weight: 600;
+  position: sticky;
+  top: 0;
+  background: var(--panel);
+}
+
+.detail tbody th {
+  font-weight: 400;
+  color: var(--muted);
+  cursor: help;
+}
+
+.liveCell {
+  background: color-mix(in srgb, var(--panel-2) 70%, transparent);
+}
+
+/* ── Responsive ─────────────────────────────────────────── */
+
+@media (max-width: 1100px) {
+  .drawer {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .drawer > .group:first-of-type {
+    grid-column: 1 / -1;
+  }
+
+  .twoCol {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .race {
+    --cols: 220px minmax(0, 1fr) 230px;
+  }
+}
+
+@media (max-width: 760px) {
+  .drawer {
+    grid-template-columns: 1fr;
+    max-height: none;
+  }
+
+  .bar {
+    position: static;
+  }
+
+  .barActions {
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .race {
+    --lane-h: 150px;
+  }
+
+  .axisRow,
+  .axisFoot {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .axisSpacer,
+  .axisRow .axisSpacerRight {
+    display: none;
+  }
+
+  .axisFoot {
+    height: auto;
+    gap: 4px;
+  }
+
+  .axisFootTrack {
+    height: 22px;
+  }
+
+  .axisFoot .axisSpacerRight {
+    display: flex;
+    gap: 14px;
+  }
+
+  .lane {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 44px auto;
+    gap: 4px;
+    align-content: center;
+  }
+
+  .laneLabel {
+    padding-left: 4px;
+  }
+
+  .laneStats {
+    padding: 0 4px;
+  }
+
+  .laneStats .statLabel {
+    display: block;
+  }
+
+  .pipeline {
+    flex-wrap: wrap;
+  }
+
+  .pipeStep {
+    flex: 1 1 40%;
+  }
+
+  .notice {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lane,
+  .dot,
+  .w1,
+  .w2,
+  .grid,
+  .zero,
+  .tick,
+  .zeroLabel,
+  .progress span,
+  .pipeBar span {
+    transition: none;
+  }
+
+  .pulse {
+    animation: none;
+  }
+}

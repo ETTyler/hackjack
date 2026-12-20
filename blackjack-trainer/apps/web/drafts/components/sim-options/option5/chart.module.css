@@ -1,0 +1,321 @@
+.chart {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.title {
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.sub {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.toggles {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.toggles button {
+  background: transparent;
+  border: 0;
+  padding: 4px 10px;
+  font-size: 0.78rem;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.toggles button + button {
+  border-left: 1px solid var(--border);
+}
+
+.toggles button:hover {
+  color: var(--text);
+}
+
+.toggles .on {
+  background: var(--panel-2);
+  color: var(--text);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.key {
+  display: inline-block;
+  width: 14px;
+  height: 2px;
+  border-radius: 1px;
+}
+
+.plotWrap {
+  position: relative;
+  min-width: 0;
+}
+
+.svg {
+  display: block;
+  overflow: visible;
+  touch-action: pan-y;
+}
+
+.grid {
+  stroke: var(--border);
+  stroke-width: 1;
+  opacity: 0.6;
+}
+
+.axis {
+  stroke: var(--border);
+  stroke-width: 1;
+}
+
+.ref {
+  stroke: var(--muted);
+  stroke-width: 1.5;
+  stroke-dasharray: 6 4;
+}
+
+.refLabel {
+  fill: var(--muted);
+  font-size: 10.5px;
+}
+
+.yTick,
+.xTick {
+  fill: var(--faint);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.yTick {
+  text-anchor: end;
+  dominant-baseline: middle;
+}
+
+.xTick {
+  text-anchor: middle;
+}
+
+.line {
+  fill: none;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.dot {
+  stroke: var(--panel);
+  stroke-width: 2;
+}
+
+.pulse {
+  opacity: 0.35;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulse 1.4s ease-out infinite;
+}
+
+@keyframes pulse {
+  from {
+    transform: scale(0.5);
+    opacity: 0.5;
+  }
+  to {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse {
+    animation: none;
+    opacity: 0.2;
+  }
+}
+
+.leader {
+  stroke: var(--faint);
+  stroke-width: 1;
+}
+
+.endLabel {
+  fill: var(--text);
+  font-size: 11.5px;
+  font-weight: 600;
+  dominant-baseline: middle;
+}
+
+.endName {
+  fill: var(--muted);
+  font-weight: 400;
+  font-size: 10.5px;
+}
+
+.cross {
+  stroke: var(--muted);
+  stroke-width: 1;
+  pointer-events: none;
+}
+
+.emptySvg {
+  fill: var(--faint);
+  font-size: 12px;
+  text-anchor: middle;
+}
+
+.tip {
+  position: absolute;
+  pointer-events: none;
+  min-width: 190px;
+  max-width: 230px;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 0.78rem;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+  z-index: 3;
+}
+
+.tipHead {
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.tipRow {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.tipKey {
+  display: inline-block;
+  width: 10px;
+  height: 2px;
+  align-self: center;
+  flex: none;
+}
+
+.tipSe {
+  color: var(--muted);
+}
+
+.tipName {
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tableWrap {
+  overflow-x: auto;
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.table th,
+.table td {
+  padding: 4px 8px;
+  text-align: right;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--border);
+}
+
+.table th {
+  color: var(--muted);
+  font-weight: 500;
+  position: sticky;
+  top: 0;
+  background: var(--panel);
+}
+
+.table th:first-child,
+.table td:first-child {
+  text-align: left;
+}
+
+.empty {
+  color: var(--faint);
+  font-size: 0.85rem;
+}
+
+/* ── Compare dot plot ─────────────────────────── */
+
+.dotRowLabel {
+  fill: var(--text);
+  font-size: 11.5px;
+  dominant-baseline: middle;
+}
+
+.dotRowSub {
+  fill: var(--muted);
+  font-size: 10.5px;
+  dominant-baseline: middle;
+}
+
+.whisker {
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.groupRule {
+  stroke: var(--border);
+  stroke-width: 1;
+}
+
+.valueLabel {
+  fill: var(--text);
+  font-size: 11px;
+  dominant-baseline: middle;
+  font-variant-numeric: tabular-nums;
+}
+
+.hitRow:hover .hitBg,
+.hitRow:focus .hitBg {
+  fill: var(--panel-2);
+}
+
+.hitRow:focus {
+  outline: none;
+}
+
+.hitBg {
+  fill: transparent;
+}
