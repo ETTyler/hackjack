@@ -1,8 +1,8 @@
 import type { NextConfig } from 'next';
 
 const config: NextConfig = {
-  // The engine ships as TypeScript source; let Next compile it.
-  transpilePackages: ['@bj/engine'],
+  // The engine and simulator ship as TypeScript source; let Next compile it.
+  transpilePackages: ['@bj/engine', '@bj/sim'],
 };
 
 export default config;
