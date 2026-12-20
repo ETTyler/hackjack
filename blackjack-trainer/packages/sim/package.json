@@ -15,5 +15,10 @@
   },
   "dependencies": {
     "@bj/engine": "*"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./browser": "./src/browser.ts",
+    "./reports/*": "./reports/*"
   }
 }

@@ -1,4 +1,4 @@
-import { VALUE_LABELS, type EdgeModel } from '@bj/engine';
+import { VALUE_LABELS, type EdgeModel, type Rules } from '@bj/engine';
 import { REFERENCE_VALUE } from './play';
 import type { FitSums } from './tally';
 
@@ -62,4 +62,9 @@ export function fitEdgeModel(fit: FitSums, decks: number, resultVariance: number
     model: { decks, intercept: beta[0]!, weights: shifted, tcIntercept, tcSlope, rounds: n },
     weightErrors: errors,
   };
+}
+
+/** Edge models are fitted per rule set; this is the file name (without folder) the CLI saves one under. */
+export function edgeModelName(r: Rules): string {
+  return `edge-model-${r.decks}d-${r.dealerHitsSoft17 ? 'h17' : 's17'}${r.doubleAfterSplit ? '' : '-nodas'}${r.surrender === 'late' ? '-ls' : ''}${r.resplitAces ? '-rsa' : ''}${r.resplit === 'none' ? '-noresplit' : ''}${r.blackjackPayout === 1.2 ? '-6to5' : ''}-pen${Math.round(r.penetration * 100)}.json`;
 }

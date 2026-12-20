@@ -27,6 +27,9 @@ Gate: the engine must pass simulation (phase 2) before any vision work starts.
 - [x] Play-chips table, live-dealer-style pacing, rule settings panel
 - [x] Trainer overlay: commit-then-reveal (Test mode), counts toggle with count check, bet suggestion
 - [x] Drills: count down a deck, true-count conversion, deviation flashcards
+- [ ] Live-dealer touches from the overview: a betting timer and a visible discard area
+- [ ] Full-shoe drill: play a whole shoe on the practice table, graded hand by hand
+- [ ] Perfect-composition mode in the trainer: show the EV gap between the best and second-best move (`moveValues` already calculates the EVs)
 
 ## Phase 4 — Vision model from public datasets (weeks 5–6)
 The model trains on public datasets of labelled real-card photos, because screenshots of the web table are too
@@ -37,12 +40,21 @@ clean and uniform to transfer to a camera. The table screenshots stay as a test 
 - [ ] Label 100–200 frames of your own deck under the camera as the validation set
 - [ ] Train a first YOLO model; report precision/recall on your validation frames (metrics implemented in `hackjack_vision.metrics`)
 - [ ] Switch the test harness to corner-index boxes to match the model
+- [ ] Export the model to ONNX, so it can also run in the browser with ONNX Runtime Web (later, optional)
 
 ## Phase 5 — Vision on real cards (weeks 6–8)
 - [ ] Camera capture over a dealing mat, frame-to-frame tracking (skeleton: `tracking.py` interface, web `lib/vision-client.ts`)
+- [ ] Real-cards mode: the practice table mirrors the cards the camera confirms, so physical dealing drives the session
 - [ ] Tap-to-correct fallback, corrections saved as training data (skeleton: `corrections.py` record store)
 - [ ] Drift target: zero in 95% of shoes
 
 ## Phase 6 — Drills, stats, write-up (weeks 8–9)
 - [ ] Stats store (Postgres/Drizzle), dashboard (skeleton: `packages/stats` records, store interface, in-memory store, summaries)
+- [ ] Save mistakes from table and drill sessions to the store, so they persist between sessions
+- [ ] Dashboard views: accuracy per drill, most-missed deviations, counting speed, drift over time
 - [ ] Portfolio write-up with simulator and drift results
+
+## Open questions from the project overview
+- [x] Surrender on by default? Decided: off (`surrender: 'none'` in the default rules), configurable on the table
+- [x] Python vision service or in-browser model? Decided: Python service (FastAPI) first; ONNX in the browser stays a later option
+- [x] Perfect composition mode in version 1? Decided: built for the simulator (phase 2); trainer display still open (phase 3)

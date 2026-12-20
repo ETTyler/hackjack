@@ -46,8 +46,11 @@ export interface Job {
   calibrate?: boolean;
 }
 
-/** Play `job.rounds` rounds from one seeded shoe and tally the results. Pure: no I/O, no globals. */
-export function playChunk(job: Job): Tally {
+/**
+ * Play `job.rounds` rounds from one seeded shoe and tally the results. Pure: no I/O, no globals.
+ * `onProgress`, if given, receives the running tally every `every` rounds (the live object: copy it to keep it).
+ */
+export function playChunk(job: Job, onProgress?: (tally: Tally) => void, every = 10_000): Tally {
   const { rules, strategy } = job;
   const exact = EXACT.includes(strategy);
   if (strategy === 'perfect' && !job.edgeModel) throw new Error('The perfect strategy needs an edge model: run calibrate first');
@@ -133,6 +136,7 @@ export function playChunk(job: Job): Tally {
       result = peak = drawdown = played = 0;
       ruined = false;
     }
+    if (onProgress && (i + 1) % every === 0 && i + 1 < job.rounds) onProgress(tally);
   }
   return tally;
 }

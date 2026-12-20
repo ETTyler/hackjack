@@ -14,7 +14,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DEFAULT_RULES, type EdgeModel, type Rules } from '@bj/engine';
-import { fitEdgeModel } from './calibrate';
+import { edgeModelName, fitEdgeModel } from './calibrate';
 import { compareRules } from './compare';
 import { STRATEGIES, type StrategyName } from './play';
 import { formatComparison, formatEdgeModel, formatRun, formatStrategies } from './report';
@@ -55,11 +55,7 @@ const rulesFromFlags = (): Rules => ({
 
 const REPORTS = resolve(dirname(fileURLToPath(import.meta.url)), '../reports');
 /** Edge models are fitted per rule set; this names the file for one. */
-const modelPath = (r: Rules) =>
-  resolve(
-    REPORTS,
-    `edge-model-${r.decks}d-${r.dealerHitsSoft17 ? 'h17' : 's17'}${r.doubleAfterSplit ? '' : '-nodas'}${r.surrender === 'late' ? '-ls' : ''}${r.resplitAces ? '-rsa' : ''}${r.resplit === 'none' ? '-noresplit' : ''}${r.blackjackPayout === 1.2 ? '-6to5' : ''}-pen${Math.round(r.penetration * 100)}.json`,
-  );
+const modelPath = (r: Rules) => resolve(REPORTS, edgeModelName(r));
 
 async function main(): Promise<void> {
   if (command === 'calibrate') {
